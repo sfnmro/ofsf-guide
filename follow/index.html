@@ -24,25 +24,33 @@
 <nav id="menu" aria-label="Pages"><section><h2>Set it up</h2><ul><li><a href="../install/">Install</a></li><li><a href="../connect/">Connect Oneflow</a></li><li><a href="../people/">People</a></li><li><a href="../sharing/">Who can read contracts</a></li><li><a href="../templates/">Templates</a></li><li><a href="../fields/">Fields</a></li><li><a href="../products/">Products</a></li><li><a href="../card/">The Contracts card</a></li></ul></section><section><h2>Send contracts</h2><ul><li><a href="../send/">Send a contract</a></li><li><a href="../follow/" aria-current="page">Follow a contract</a></li><li><a href="../change/">Correct, replace or withdraw</a></li><li><a href="../lists/">Lists, reports and notifications</a></li></ul></section><section><h2>Automate</h2><ul><li><a href="../flows/">Flows</a></li></ul></section><section><h2>For administrators</h2><ul><li><a href="../advanced/">Advanced settings</a></li><li><a href="../signing-links/">Signing links</a></li><li><a href="../playbooks/">Fields that don’t arrive</a></li><li><a href="../sandboxes/">Sandboxes</a></li><li><a href="../leaving/">When somebody leaves</a></li></ul></section><section><h2>When something is wrong</h2><ul><li><a href="../troubleshooting/">Troubleshooting</a></li><li><a href="../limits/">Limits</a></li></ul></section></nav>
 <main id="main">
 <h1>Follow a contract</h1>
-<p>The card on the record shows each contract with its state, its total and who it is waiting for. Press its name for the contract page, with the document, the comments and everything that happened.</p>
+<p>The card on the record shows each contract with its state, its amount and who it is waiting for. Press its name for the contract page, with the document, the comments and everything that happened.</p>
 <p><a class="picture" href="../pictures/card.png" title="Open at full size"><img src="../pictures/card.png" alt="The Contracts card with two contracts" width="900" height="450"></a></p>
 <h2 id="the-states">The states<a class="here" href="#the-states" aria-label="Link to The states">#</a></h2>
 <div class="table" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">State</th><th scope="col">What it means</th><th scope="col">In Oneflow it is</th></tr></thead><tbody><tr><td>Draft</td><td>Nobody has received it</td><td>Draft</td></tr><tr><td>In approval</td><td>A colleague has to approve it in Oneflow</td><td>Draft</td></tr><tr><td>Sending</td><td>On its way</td><td></td></tr><tr><td>Not sent</td><td>Something is missing. The card says what</td><td></td></tr><tr><td>Waiting</td><td>The customer, or one of you, has to sign</td><td>Pending</td></tr><tr><td>Signed</td><td>Everybody has signed</td><td>Signed</td></tr><tr><td>Declined</td><td>The customer said no</td><td>Declined</td></tr><tr><td>Expired</td><td>The time to sign is over</td><td>Overdue</td></tr><tr><td>Withdrawn</td><td>You took it back</td><td>Declined</td></tr></tbody></table></div>
 <p>A contract that is terminated in Oneflow stays <em>Signed</em> in Salesforce. Its end date changes.</p>
 <h2 id="what-needs-you">What needs you<a class="here" href="#what-needs-you" aria-label="Link to What needs you">#</a></h2>
-<p>Under the name, the card says the most important thing: a comment nobody has answered, a change by the customer, a record that has changed since you sent the contract, your turn to sign or approve, a link to give, or the last day to sign. Otherwise it says who the contract is waiting for.</p>
+<p>Under the name, the card says the most important things, in this order:</p>
+<ol>
+<li>It is your turn to sign or approve, and what the customer has changed.</li>
+<li>The customer has written, and nobody has answered.</li>
+<li>The customer has changed something.</li>
+<li>The contract and the record don’t say the same. If the record has changed since you sent the contract, the card says <em>The opportunity has changed</em>. Otherwise it gives both values, such as <em>Payment terms: 90 days in the contract, 60 days in Salesforce</em>.</li>
+</ol>
+<p>If there is nothing of this, it says who the contract is waiting for, whether to give a link, or that it expires today or tomorrow.</p>
 <h2 id="sign-or-approve">Sign or approve<a class="here" href="#sign-or-approve" aria-label="Link to Sign or approve">#</a></h2>
-<p>When it is your turn, press <strong>Sign</strong> or <strong>Approve</strong>. Oneflow opens in a new tab: you sign and approve there, not in Salesforce. <strong>You need your own Oneflow login.</strong> If you don’t have one, ask your administrator, or let a colleague sign: press the pencil next to your name.</p>
-<p>Before you sign, look at what the customer has changed. The contract page shows the old and the new value. Your signature accepts the new one. If you don’t agree, see <a href="../change/#you-dont-agree-with-a-change">You don’t agree with a change</a>.</p>
+<p>When it is your turn, press <strong>Sign contract</strong> or <strong>Approve contract</strong>. Oneflow opens in a new tab: you sign and approve there, not in Salesforce. <strong>You need your own Oneflow login.</strong> If you don’t have one, ask your administrator, or let a colleague sign: press the pencil next to your name.</p>
+<p><strong>Before you sign, look at what the customer has changed.</strong> The card shows the old and the new value right above the button. Your signature accepts the new one. If you don’t agree, see <a href="../change/#you-dont-agree-with-a-change">You don’t agree with a change</a>.</p>
+<p><a class="picture" href="../pictures/your-turn.png" title="Open at full size"><img src="../pictures/your-turn.png" alt="The card when it is your turn to sign" width="900" height="584"></a></p>
 <h2 id="comments">Comments<a class="here" href="#comments" aria-label="Link to Comments">#</a></h2>
-<p>When the customer writes, you get a notification. Answer on the contract page, under <strong>Comments</strong>. People who receive emails from Oneflow about this contract get your answer by email.</p>
+<p>When the customer writes, you get a notification. Press <strong>Answer</strong> on the card, or answer on the contract page. To write first, choose <strong>Write a comment</strong> in the menu of the contract. The customer’s people who get emails from Oneflow about this contract get your comment by email. On a declined or withdrawn contract you can no longer write.</p>
 <h2 id="the-signed-pdf">The signed PDF<a class="here" href="#the-signed-pdf" aria-label="Link to The signed PDF">#</a></h2>
 <p>Press <strong>Signed PDF</strong> on the card or on the contract page. A few seconds after the last signature it is also a file on the record, unless your administrator <a href="../advanced/#save-the-signed-pdf-in-salesforce">keeps the PDFs in Oneflow</a>.</p>
 <h2 id="a-contract-that-started-in-oneflow">A contract that started in Oneflow<a class="here" href="#a-contract-that-started-in-oneflow" aria-label="Link to A contract that started in Oneflow">#</a></h2>
 <p>To show on a record a contract that was created in Oneflow, or signed on paper and registered there:</p>
 <ol>
 <li>In the menu of the card, choose <strong>Link one from Oneflow</strong>.</li>
-<li>Search by name, or paste the address of the contract in Oneflow. You find the contracts that you can open in Oneflow.</li>
+<li>Search by name, or paste the address of the contract in Oneflow. You find the contracts that you can open in Oneflow, each with its date, total and state.</li>
 <li>Choose it and press <strong>Link</strong>.</li>
 </ol>
 <p>If it was already signed, its values are not written on the record. To take a linked contract off the record, choose <strong>Unlink</strong> in its menu. In Oneflow nothing changes.</p>

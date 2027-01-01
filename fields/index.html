@@ -32,9 +32,9 @@
 <li>In each row, search the <strong>Salesforce field</strong> by its label or API name. You can use fields of the record and of the records above it, such as <em>Account › Billing City</em>.</li>
 <li>Press <strong>Preview</strong> to check the result on a real record, then <strong>Save</strong>.</li>
 </ol>
-<p><a class="picture" href="../pictures/fields.png" title="Open at full size"><img src="../pictures/fields.png" alt="The fields of a template" width="1002" height="308"></a></p>
+<p><a class="picture" href="../pictures/fields.png" title="Open at full size"><img src="../pictures/fields.png" alt="The fields of a template" width="1002" height="311"></a></p>
 <div class="table" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Column</th><th scope="col">What it means</th></tr></thead><tbody><tr><td>In the contract</td><td>The data field in Oneflow</td></tr><tr><td>Salesforce field</td><td>Where its value comes from</td></tr><tr><td>Format</td><td>How the value is written, where <a href="#formats">there is a choice</a></td></tr><tr><td>Two-way</td><td>What the customer writes in the contract is saved in Salesforce</td></tr><tr><td>Required</td><td>The contract cannot be sent while this is empty</td></tr></tbody></table></div>
-<p><strong>Each template has its own list.</strong> A new template starts filled in: with what you chose for the same fields in other templates on that object, and with Salesforce fields of the same name. Once you have saved it, changes in other templates never touch it.</p>
+<p><strong>Each template has its own list.</strong> A new template starts with the Salesforce fields and formats you chose for the same fields in other templates on that object, or with Salesforce fields of the same name. <em>Two-way</em> and <em>Required</em> start off. Once you have saved it, changes in other templates never touch it.</p>
 <p>A contract that was already sent keeps the fields it was made with.</p>
 <h2 id="formats">Formats<a class="here" href="#formats" aria-label="Link to Formats">#</a></h2>
 <p>You choose between two ways. The list shows an example of each.</p>
@@ -43,14 +43,14 @@
 <p>Dates, numbers and words follow the language of the document. Dates with a time use the time zone of your org.</p>
 <h2 id="preview">Preview<a class="here" href="#preview" aria-label="Link to Preview">#</a></h2>
 <p><strong>Preview</strong> shows what each field would say for a record you choose, with the products and the people who would sign. Empty and required fields are marked. It uses what is on the screen, even if you have not saved it, and sends nothing.</p>
-<p><a class="picture" href="../pictures/preview.png" title="Open at full size"><img src="../pictures/preview.png" alt="Preview of a template on an opportunity" width="990" height="810"></a></p>
+<p><a class="picture" href="../pictures/preview.png" title="Open at full size"><img src="../pictures/preview.png" alt="Preview of a template on an opportunity" width="990" height="845"></a></p>
 <h2 id="two-way-fields">Two-way fields<a class="here" href="#two-way-fields" aria-label="Link to Two-way fields">#</a></h2>
 <p>What the customer writes is saved in Salesforce <strong>when everybody has signed</strong>, not before.</p>
 <ul>
 <li>If the customer leaves a field empty, the value in Salesforce stays.</li>
 <li>Your validation rules and automations apply.</li>
-<li>If a value does not fit, such as <em>next week</em> in a date field, the contract says <em>Not saved</em> and why. Correct it there, or press <strong>Dismiss</strong>.</li>
-<li>Formulas, names of other records, dates with a time, addresses and formatted text cannot be two-way.</li>
+<li>If a value does not fit, such as <em>next week</em> in a date field, the contract says <em>Not saved</em> and why. Press <strong>Correct and save</strong>, or <strong>Dismiss</strong>.</li>
+<li>Formulas, names of other records, dates with a time, addresses, formatted text and fields of a user, such as the owner’s phone, cannot be two-way.</li>
 </ul>
 <p>If a field is <strong>not</strong> two-way and the customer changes it, the signed contract tells you. You decide whether to save the new value in Salesforce.</p>
 <h2 id="empty-fields">Empty fields<a class="here" href="#empty-fields" aria-label="Link to Empty fields">#</a></h2>
