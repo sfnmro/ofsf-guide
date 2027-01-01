@@ -21,7 +21,7 @@
 <button type="button" class="open" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
 </header>
 <div class="page">
-<nav id="menu" aria-label="Pages"><section><h2>Set it up</h2><ul><li><a href="../install/">Install</a></li><li><a href="../connect/">Connect Oneflow</a></li><li><a href="../people/">People</a></li><li><a href="../templates/">Templates</a></li><li><a href="../fields/">Fields</a></li><li><a href="../products/">Products</a></li><li><a href="../card/">The Contracts card</a></li></ul></section><section><h2>Send contracts</h2><ul><li><a href="../send/">Send a contract</a></li><li><a href="../follow/">Follow a contract</a></li><li><a href="../change/" aria-current="page">Correct, replace or withdraw</a></li><li><a href="../lists/">Lists, reports and notifications</a></li></ul></section><section><h2>Automate</h2><ul><li><a href="../flows/">Flows</a></li></ul></section><section><h2>For administrators</h2><ul><li><a href="../advanced/">Advanced settings</a></li><li><a href="../signing-links/">Signing links</a></li><li><a href="../sharing/">Who can read contracts</a></li><li><a href="../playbooks/">Fields that don’t arrive</a></li><li><a href="../sandboxes/">Sandboxes</a></li><li><a href="../leaving/">When somebody leaves</a></li></ul></section><section><h2>When something is wrong</h2><ul><li><a href="../troubleshooting/">Troubleshooting</a></li><li><a href="../limits/">Limits</a></li></ul></section></nav>
+<nav id="menu" aria-label="Pages"><section><h2>Set it up</h2><ul><li><a href="../install/">Install</a></li><li><a href="../connect/">Connect Oneflow</a></li><li><a href="../people/">People</a></li><li><a href="../sharing/">Who can read contracts</a></li><li><a href="../templates/">Templates</a></li><li><a href="../fields/">Fields</a></li><li><a href="../products/">Products</a></li><li><a href="../card/">The Contracts card</a></li></ul></section><section><h2>Send contracts</h2><ul><li><a href="../send/">Send a contract</a></li><li><a href="../follow/">Follow a contract</a></li><li><a href="../change/" aria-current="page">Correct, replace or withdraw</a></li><li><a href="../lists/">Lists, reports and notifications</a></li></ul></section><section><h2>Automate</h2><ul><li><a href="../flows/">Flows</a></li></ul></section><section><h2>For administrators</h2><ul><li><a href="../advanced/">Advanced settings</a></li><li><a href="../signing-links/">Signing links</a></li><li><a href="../playbooks/">Fields that don’t arrive</a></li><li><a href="../sandboxes/">Sandboxes</a></li><li><a href="../leaving/">When somebody leaves</a></li></ul></section><section><h2>When something is wrong</h2><ul><li><a href="../troubleshooting/">Troubleshooting</a></li><li><a href="../limits/">Limits</a></li></ul></section></nav>
 <main id="main">
 <h1>Correct, replace or withdraw</h1>
 <p>Everything here is on the card: in the buttons of the contract, or in its menu. Each choice opens a window, and nothing changes until you confirm.</p>
@@ -35,9 +35,10 @@
 <h2 id="more-time-to-sign">More time to sign<a class="here" href="#more-time-to-sign" aria-label="Link to More time to sign">#</a></h2>
 <p>Choose <strong>Give more time</strong> and a new last day. It also works after the contract has expired, and the customer can sign again.</p>
 <h2 id="replace-it-with-a-corrected-one">Replace it with a corrected one<a class="here" href="#replace-it-with-a-corrected-one" aria-label="Link to Replace it with a corrected one">#</a></h2>
-<p>Once a contract is out, its text and values don’t follow the record. If a price or a date is wrong, replace it:</p>
+<p>Once a contract is out, its text and values don’t follow the record. If a price, a quantity or a date is wrong:</p>
 <ol>
-<li>Press <strong>Replace</strong>. The window of a new contract opens, and its title says which one it replaces.</li>
+<li>Correct it <strong>on the record</strong>, for example in the opportunity products. In the window of a contract you cannot change it.</li>
+<li>Press <strong>Replace</strong> on the contract. The window of a new contract opens, and its title says which one it replaces.</li>
 <li>Check the values. They come from the record as it is today.</li>
 <li>Press <strong>Replace and send</strong>.</li>
 </ol>
@@ -50,6 +51,14 @@
 <li>If somebody has already signed, the window tells you who. They have to sign again.</li>
 </ul>
 <p>When the record changes after sending, the card says so, and <strong>Replace</strong> becomes the main button.</p>
+<h2 id="you-dont-agree-with-a-change">You don’t agree with a change<a class="here" href="#you-dont-agree-with-a-change" aria-label="Link to You don’t agree with a change">#</a></h2>
+<p>The customer can change values in the contract, such as the payment terms. If you agree, sign. If you don’t:</p>
+<ol>
+<li>Tell the customer. If they have written a comment, you can answer it on the contract page.</li>
+<li>Press <strong>Replace</strong>. Under <strong>From the open contract</strong> you find each value the customer changed. Choose yours instead of theirs.</li>
+<li>Press <strong>Replace and send</strong>. The customer has to sign again.</li>
+</ol>
+<p>If you don’t want the contract any more, <a href="#withdraw-it">withdraw it</a>.</p>
 <h2 id="withdraw-it">Withdraw it<a class="here" href="#withdraw-it" aria-label="Link to Withdraw it">#</a></h2>
 <p>Choose <strong>Withdraw</strong>. Nobody can sign it any more, and its links stop working. For a draft it is <strong>Delete draft</strong>.</p>
 <p>If Oneflow does not let you withdraw it, the window may offer to do it in the name of the Oneflow administrator, and says whose name Oneflow will show.</p>
@@ -62,7 +71,7 @@
 <p>For a privacy request, an <a href="../people/#another-administrator">OFSF Admin</a> can choose <strong>Erase</strong> on a contract that is no longer open. The contract, its people, its comments and the signed PDF are deleted from Salesforce for good. Tick <strong>Delete it in Oneflow too</strong> to delete it there as well.</p>
 <nav class="around" aria-label="Next pages"><a class="before" href="../follow/"><span>Before</span> Follow a contract</a><a class="next" href="../lists/"><span>Next</span> Lists, reports and notifications</a></nav>
 </main>
-<aside><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#another-email-address-or-another-person">Another email address, or another person</a></li><li><a href="#more-time-to-sign">More time to sign</a></li><li><a href="#replace-it-with-a-corrected-one">Replace it with a corrected one</a></li><li><a href="#withdraw-it">Withdraw it</a></li><li><a href="#remind-the-customer">Remind the customer</a></li><li><a href="#an-amendment">An amendment</a></li><li><a href="#erase-it">Erase it</a></li></ul></nav></aside>
+<aside><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#another-email-address-or-another-person">Another email address, or another person</a></li><li><a href="#more-time-to-sign">More time to sign</a></li><li><a href="#replace-it-with-a-corrected-one">Replace it with a corrected one</a></li><li><a href="#you-dont-agree-with-a-change">You don’t agree with a change</a></li><li><a href="#withdraw-it">Withdraw it</a></li><li><a href="#remind-the-customer">Remind the customer</a></li><li><a href="#an-amendment">An amendment</a></li><li><a href="#erase-it">Erase it</a></li></ul></nav></aside>
 </div>
 <footer><p>OFSF is not made or supported by Oneflow AB.</p></footer>
 </body>
