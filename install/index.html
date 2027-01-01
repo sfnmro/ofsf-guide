@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install · OFSF guide</title>
+<meta name="description" content="What you need, the installation, and the languages.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://sfnmro.github.io/ofsf-guide/install/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" data-up="../" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header>
+<a class="name" href="../">OFSF guide</a>
+<div class="search" hidden><input type="search" id="search" placeholder="Search the guide" aria-label="Search the guide" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd>/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul></div>
+<button type="button" class="open" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+</header>
+<div class="page">
+<nav id="menu" aria-label="Pages"><section><h2>Set it up</h2><ul><li><a href="../install/" aria-current="page">Install</a></li><li><a href="../connect/">Connect Oneflow</a></li><li><a href="../people/">People</a></li><li><a href="../templates/">Templates</a></li><li><a href="../fields/">Fields</a></li><li><a href="../products/">Products</a></li><li><a href="../card/">The Contracts card</a></li></ul></section><section><h2>Send contracts</h2><ul><li><a href="../send/">Send a contract</a></li><li><a href="../follow/">Follow a contract</a></li><li><a href="../change/">Correct, replace or withdraw</a></li><li><a href="../lists/">Lists, reports and notifications</a></li></ul></section><section><h2>Automate</h2><ul><li><a href="../flows/">Flows</a></li></ul></section><section><h2>For administrators</h2><ul><li><a href="../advanced/">Advanced settings</a></li><li><a href="../signing-links/">Signing links</a></li><li><a href="../sharing/">Who can read contracts</a></li><li><a href="../playbooks/">Fields that don’t arrive</a></li><li><a href="../sandboxes/">Sandboxes</a></li><li><a href="../leaving/">When somebody leaves</a></li></ul></section><section><h2>When something is wrong</h2><ul><li><a href="../troubleshooting/">Troubleshooting</a></li><li><a href="../limits/">Limits</a></li></ul></section></nav>
+<main id="main">
+<h1>Install</h1>
+<h2 id="what-you-need">What you need<a class="here" href="#what-you-need" aria-label="Link to What you need">#</a></h2>
+<ul>
+<li>Salesforce Enterprise, Performance, Unlimited or Developer Edition, with Lightning Experience.</li>
+<li>A Salesforce administrator, with the permission <em>Customize Application</em>.</li>
+<li>A Oneflow plan with API tokens: Business or above.</li>
+</ul>
+<h2 id="install-it">Install it<a class="here" href="#install-it" aria-label="Link to Install it">#</a></h2>
+<ol>
+<li>Open the installation link and sign in to Salesforce.</li>
+<li>Choose <strong>Install for Admins Only</strong>. Your colleagues get access later, <a href="../people/">one by one</a>.</li>
+<li>When it is done, open the App Launcher, choose <strong>OFSF</strong> and open the tab <strong>Oneflow Setup</strong>.</li>
+</ol>
+<p>Next, <a href="../connect/">connect Oneflow</a>.</p>
+<h2 id="what-you-get">What you get<a class="here" href="#what-you-get" aria-label="Link to What you get">#</a></h2>
+<div class="table" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Tab</th><th scope="col">What it is for</th></tr></thead><tbody><tr><td>Oneflow Contracts</td><td>All the contracts, in lists</td></tr><tr><td>Contract Reports</td><td>What is waiting now, and what was signed each month</td></tr><tr><td>Templates</td><td>Which Oneflow templates you use, and how. For administrators</td></tr><tr><td>Oneflow Setup</td><td>The connection, the people and a few choices. For administrators</td></tr></tbody></table></div>
+<p>There is also the <strong>Contracts</strong> card, which you <a href="../card/">put on your record pages</a>, and three <a href="../flows/">actions for flows</a>.</p>
+<h2 id="use-it-in-italian-or-spanish">Use it in Italian or Spanish<a class="here" href="#use-it-in-italian-or-spanish" aria-label="Link to Use it in Italian or Spanish">#</a></h2>
+<p>OFSF follows the language of each user, once translations are on in your org.</p>
+<ol>
+<li>In Salesforce Setup, open <strong>Translation Language Settings</strong>. If you see a welcome page, press <strong>Enable</strong>.</li>
+<li>Press <strong>Edit</strong> next to Italian or Spanish, tick <strong>Active</strong> and save.</li>
+</ol>
+<p>Until then, people who use Salesforce in Italian or Spanish read parts of OFSF in English. The names of the lists, such as <em>Waiting</em>, are always in English.</p>
+<h2 id="update">Update<a class="here" href="#update" aria-label="Link to Update">#</a></h2>
+<p>Open the new installation link and choose the same option. Your settings, contracts and links stay.</p>
+<h2 id="remove">Remove<a class="here" href="#remove" aria-label="Link to Remove">#</a></h2>
+<ol>
+<li>In <strong>Oneflow Setup → Advanced</strong>, press <strong>Disconnect</strong>. If something is left to do by hand, the page tells you what.</li>
+<li>Take the Contracts card off your pages, and the OFSF actions out of your flows.</li>
+<li>In Salesforce Setup, open <strong>Installed Packages</strong> and press <strong>Uninstall</strong> next to OFSF.</li>
+</ol>
+<p>This deletes the contract records in Salesforce. The contracts in Oneflow stay there, and the signed PDFs on your records stay too.</p>
+<nav class="around" aria-label="Next pages"><a class="next" href="../connect/"><span>Next</span> Connect Oneflow</a></nav>
+</main>
+<aside><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-you-need">What you need</a></li><li><a href="#install-it">Install it</a></li><li><a href="#what-you-get">What you get</a></li><li><a href="#use-it-in-italian-or-spanish">Use it in Italian or Spanish</a></li><li><a href="#update">Update</a></li><li><a href="#remove">Remove</a></li></ul></nav></aside>
+</div>
+<footer><p>OFSF is not made or supported by Oneflow AB.</p></footer>
+</body>
+</html>

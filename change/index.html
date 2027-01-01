@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Correct, replace or withdraw · OFSF guide</title>
+<meta name="description" content="What you can still change after sending, and how to take a contract back.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://sfnmro.github.io/ofsf-guide/change/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" data-up="../" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header>
+<a class="name" href="../">OFSF guide</a>
+<div class="search" hidden><input type="search" id="search" placeholder="Search the guide" aria-label="Search the guide" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd>/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul></div>
+<button type="button" class="open" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+</header>
+<div class="page">
+<nav id="menu" aria-label="Pages"><section><h2>Set it up</h2><ul><li><a href="../install/">Install</a></li><li><a href="../connect/">Connect Oneflow</a></li><li><a href="../people/">People</a></li><li><a href="../templates/">Templates</a></li><li><a href="../fields/">Fields</a></li><li><a href="../products/">Products</a></li><li><a href="../card/">The Contracts card</a></li></ul></section><section><h2>Send contracts</h2><ul><li><a href="../send/">Send a contract</a></li><li><a href="../follow/">Follow a contract</a></li><li><a href="../change/" aria-current="page">Correct, replace or withdraw</a></li><li><a href="../lists/">Lists, reports and notifications</a></li></ul></section><section><h2>Automate</h2><ul><li><a href="../flows/">Flows</a></li></ul></section><section><h2>For administrators</h2><ul><li><a href="../advanced/">Advanced settings</a></li><li><a href="../signing-links/">Signing links</a></li><li><a href="../sharing/">Who can read contracts</a></li><li><a href="../playbooks/">Fields that don’t arrive</a></li><li><a href="../sandboxes/">Sandboxes</a></li><li><a href="../leaving/">When somebody leaves</a></li></ul></section><section><h2>When something is wrong</h2><ul><li><a href="../troubleshooting/">Troubleshooting</a></li><li><a href="../limits/">Limits</a></li></ul></section></nav>
+<main id="main">
+<h1>Correct, replace or withdraw</h1>
+<p>Everything here is in the card, on the buttons of the contract or in its menu. Each choice opens a window, and nothing changes until you confirm.</p>
+<h2 id="another-email-address-or-another-person">Another email address, or another person<a class="here" href="#another-email-address-or-another-person" aria-label="Link to Another email address, or another person">#</a></h2>
+<p>Press the pencil next to the person.</p>
+<ul>
+<li><strong>Same person, new address:</strong> Oneflow writes to the new address, and the old link stops working. If you may edit the contact, its email in Salesforce changes too.</li>
+<li><strong>Another person:</strong> they sign instead. The old link stops working.</li>
+</ul>
+<p>Somebody who has already signed cannot be changed. The person who sent the contract cannot become the one who signs for you, because Oneflow does not allow it. Replace the contract and choose the signer before sending.</p>
+<h2 id="more-time-to-sign">More time to sign<a class="here" href="#more-time-to-sign" aria-label="Link to More time to sign">#</a></h2>
+<p>Choose <strong>Give more time</strong> and a new last day. It also works after the contract has expired, and the customer can sign again.</p>
+<h2 id="replace-it-with-a-corrected-one">Replace it with a corrected one<a class="here" href="#replace-it-with-a-corrected-one" aria-label="Link to Replace it with a corrected one">#</a></h2>
+<p>Once a contract is out, its text and values don’t follow the record. If a price or a date is wrong, replace it:</p>
+<ol>
+<li>Press <strong>Replace</strong>. The window of a new contract opens, and its title says which one it replaces.</li>
+<li>Check the values. They come from the record as it is today.</li>
+<li>Press <strong>Send</strong>.</li>
+</ol>
+<p>What happens to the old one:</p>
+<ul>
+<li>It is withdrawn when the new one is out, so the customer is never left without a contract. If no customer has received it yet, for example because it is in approval, it goes at once.</li>
+<li><strong>The link the customer already has opens the new one.</strong></li>
+<li>Its name, message and workspace stay, unless you change them. What the customer had filled in stays too, marked, and you can choose the value of Salesforce instead.</li>
+<li>If somebody has already signed, the window tells you who. They have to sign again.</li>
+</ul>
+<p>When the record changes after sending, the card says so, and <strong>Replace</strong> becomes the main button.</p>
+<h2 id="withdraw-it">Withdraw it<a class="here" href="#withdraw-it" aria-label="Link to Withdraw it">#</a></h2>
+<p>Choose <strong>Withdraw</strong>. Nobody can sign it any more, and its links stop working. A draft is deleted.</p>
+<p>If Oneflow does not let you withdraw it, the window may offer to do it in the name of the Oneflow administrator, and says whose name Oneflow will show.</p>
+<p>An open contract cannot be deleted from a list, because the customer could still sign it. Withdraw it first.</p>
+<h2 id="remind-the-customer">Remind the customer<a class="here" href="#remind-the-customer" aria-label="Link to Remind the customer">#</a></h2>
+<p>Reminders are sent by Oneflow. Press <strong>Open in Oneflow</strong>, then choose <strong>Send reminder</strong> in the menu of the contract. Oneflow can also remind people by itself: you set that in the template.</p>
+<h2 id="an-amendment">An amendment<a class="here" href="#an-amendment" aria-label="Link to An amendment">#</a></h2>
+<p>An amendment is one more contract on the same record, from a template of its own. Give it a name that tells the two apart. To tie it to the first contract, use Oneflow.</p>
+<h2 id="erase-it">Erase it<a class="here" href="#erase-it" aria-label="Link to Erase it">#</a></h2>
+<p>For a privacy request, an <a href="../people/#another-administrator">OFSF Admin</a> can choose <strong>Erase</strong> on a contract that is no longer open. The contract, its people, its comments and the signed PDF are deleted from Salesforce for good. Tick <strong>Delete it in Oneflow too</strong> to delete it there as well.</p>
+<nav class="around" aria-label="Next pages"><a class="before" href="../follow/"><span>Before</span> Follow a contract</a><a class="next" href="../lists/"><span>Next</span> Lists, reports and notifications</a></nav>
+</main>
+<aside><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#another-email-address-or-another-person">Another email address, or another person</a></li><li><a href="#more-time-to-sign">More time to sign</a></li><li><a href="#replace-it-with-a-corrected-one">Replace it with a corrected one</a></li><li><a href="#withdraw-it">Withdraw it</a></li><li><a href="#remind-the-customer">Remind the customer</a></li><li><a href="#an-amendment">An amendment</a></li><li><a href="#erase-it">Erase it</a></li></ul></nav></aside>
+</div>
+<footer><p>OFSF is not made or supported by Oneflow AB.</p></footer>
+</body>
+</html>

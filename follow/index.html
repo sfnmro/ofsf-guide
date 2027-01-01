@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow a contract · OFSF guide</title>
+<meta name="description" content="The states, the card, comments, and where the signed PDF is.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://sfnmro.github.io/ofsf-guide/follow/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" data-up="../" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header>
+<a class="name" href="../">OFSF guide</a>
+<div class="search" hidden><input type="search" id="search" placeholder="Search the guide" aria-label="Search the guide" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd>/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul></div>
+<button type="button" class="open" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+</header>
+<div class="page">
+<nav id="menu" aria-label="Pages"><section><h2>Set it up</h2><ul><li><a href="../install/">Install</a></li><li><a href="../connect/">Connect Oneflow</a></li><li><a href="../people/">People</a></li><li><a href="../templates/">Templates</a></li><li><a href="../fields/">Fields</a></li><li><a href="../products/">Products</a></li><li><a href="../card/">The Contracts card</a></li></ul></section><section><h2>Send contracts</h2><ul><li><a href="../send/">Send a contract</a></li><li><a href="../follow/" aria-current="page">Follow a contract</a></li><li><a href="../change/">Correct, replace or withdraw</a></li><li><a href="../lists/">Lists, reports and notifications</a></li></ul></section><section><h2>Automate</h2><ul><li><a href="../flows/">Flows</a></li></ul></section><section><h2>For administrators</h2><ul><li><a href="../advanced/">Advanced settings</a></li><li><a href="../signing-links/">Signing links</a></li><li><a href="../sharing/">Who can read contracts</a></li><li><a href="../playbooks/">Fields that don’t arrive</a></li><li><a href="../sandboxes/">Sandboxes</a></li><li><a href="../leaving/">When somebody leaves</a></li></ul></section><section><h2>When something is wrong</h2><ul><li><a href="../troubleshooting/">Troubleshooting</a></li><li><a href="../limits/">Limits</a></li></ul></section></nav>
+<main id="main">
+<h1>Follow a contract</h1>
+<p>The card on the record shows each contract with its state, its total and who it is waiting for. Press its name for the contract page, with the document, the comments and everything that happened.</p>
+<h2 id="the-states">The states<a class="here" href="#the-states" aria-label="Link to The states">#</a></h2>
+<div class="table" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">State</th><th scope="col">What it means</th><th scope="col">In Oneflow it is</th></tr></thead><tbody><tr><td>Draft</td><td>Nobody has received it</td><td>Draft</td></tr><tr><td>In approval</td><td>A colleague has to approve it in Oneflow</td><td>Draft</td></tr><tr><td>Sending</td><td>On its way</td><td></td></tr><tr><td>Not sent</td><td>Something is missing. The card says what</td><td></td></tr><tr><td>Waiting</td><td>The customer, or one of you, has to sign</td><td>Pending</td></tr><tr><td>Signed</td><td>Everybody has signed</td><td>Signed</td></tr><tr><td>Declined</td><td>The customer said no</td><td>Declined</td></tr><tr><td>Expired</td><td>The time to sign is over</td><td>Overdue</td></tr><tr><td>Withdrawn</td><td>You took it back</td><td>Declined</td></tr></tbody></table></div>
+<p>A contract that is terminated in Oneflow stays <em>Signed</em> in Salesforce. Its end date changes.</p>
+<h2 id="what-needs-you">What needs you<a class="here" href="#what-needs-you" aria-label="Link to What needs you">#</a></h2>
+<p>Under the name, the card says the most important thing: a comment nobody has answered, a change by the customer, a record that has changed since you sent the contract, your turn to sign or approve, a link to give, or the last day to sign. Otherwise it says who the contract is waiting for.</p>
+<h2 id="sign-or-approve">Sign or approve<a class="here" href="#sign-or-approve" aria-label="Link to Sign or approve">#</a></h2>
+<p>When it is your turn, press <strong>Sign</strong> or <strong>Approve</strong>. Oneflow opens in a new tab.</p>
+<h2 id="comments">Comments<a class="here" href="#comments" aria-label="Link to Comments">#</a></h2>
+<p>When the customer writes, you get a notification. Answer on the contract page, under <strong>Comments</strong>. People who receive emails from Oneflow about this contract get your answer by email.</p>
+<h2 id="the-signed-pdf">The signed PDF<a class="here" href="#the-signed-pdf" aria-label="Link to The signed PDF">#</a></h2>
+<p>Press <strong>Signed PDF</strong> on the card or on the contract page. A few seconds after the last signature it is also a file on the record, unless your administrator <a href="../advanced/#save-the-signed-pdf-in-salesforce">keeps the PDFs in Oneflow</a>.</p>
+<h2 id="a-contract-that-started-in-oneflow">A contract that started in Oneflow<a class="here" href="#a-contract-that-started-in-oneflow" aria-label="Link to A contract that started in Oneflow">#</a></h2>
+<p>To show on a record a contract that was created in Oneflow, or signed on paper and registered there:</p>
+<ol>
+<li>In the menu of the card, choose <strong>Link one from Oneflow</strong>.</li>
+<li>Search by name, or paste the address of the contract in Oneflow. You find the contracts that you can open in Oneflow.</li>
+<li>Choose it and press <strong>Link</strong>.</li>
+</ol>
+<p>If it was already signed, its values are not written on the record.</p>
+<h2 id="marked-as-signed">Marked as signed<a class="here" href="#marked-as-signed" aria-label="Link to Marked as signed">#</a></h2>
+<p>In Oneflow somebody can mark a contract as signed, for example after a signature on paper. In Salesforce it is <em>Signed</em> too. Each person who did not sign in Oneflow is shown as <em>Marked as signed</em>, and the page says who marked it.</p>
+<nav class="around" aria-label="Next pages"><a class="before" href="../send/"><span>Before</span> Send a contract</a><a class="next" href="../change/"><span>Next</span> Correct, replace or withdraw</a></nav>
+</main>
+<aside><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#the-states">The states</a></li><li><a href="#what-needs-you">What needs you</a></li><li><a href="#sign-or-approve">Sign or approve</a></li><li><a href="#comments">Comments</a></li><li><a href="#the-signed-pdf">The signed PDF</a></li><li><a href="#a-contract-that-started-in-oneflow">A contract that started in Oneflow</a></li><li><a href="#marked-as-signed">Marked as signed</a></li></ul></nav></aside>
+</div>
+<footer><p>OFSF is not made or supported by Oneflow AB.</p></footer>
+</body>
+</html>

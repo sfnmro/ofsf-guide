@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products · OFSF guide</title>
+<meta name="description" content="Fill the product table of a contract with the products of the record.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://sfnmro.github.io/ofsf-guide/products/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" data-up="../" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header>
+<a class="name" href="../">OFSF guide</a>
+<div class="search" hidden><input type="search" id="search" placeholder="Search the guide" aria-label="Search the guide" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd>/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul></div>
+<button type="button" class="open" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+</header>
+<div class="page">
+<nav id="menu" aria-label="Pages"><section><h2>Set it up</h2><ul><li><a href="../install/">Install</a></li><li><a href="../connect/">Connect Oneflow</a></li><li><a href="../people/">People</a></li><li><a href="../templates/">Templates</a></li><li><a href="../fields/">Fields</a></li><li><a href="../products/" aria-current="page">Products</a></li><li><a href="../card/">The Contracts card</a></li></ul></section><section><h2>Send contracts</h2><ul><li><a href="../send/">Send a contract</a></li><li><a href="../follow/">Follow a contract</a></li><li><a href="../change/">Correct, replace or withdraw</a></li><li><a href="../lists/">Lists, reports and notifications</a></li></ul></section><section><h2>Automate</h2><ul><li><a href="../flows/">Flows</a></li></ul></section><section><h2>For administrators</h2><ul><li><a href="../advanced/">Advanced settings</a></li><li><a href="../signing-links/">Signing links</a></li><li><a href="../sharing/">Who can read contracts</a></li><li><a href="../playbooks/">Fields that don’t arrive</a></li><li><a href="../sandboxes/">Sandboxes</a></li><li><a href="../leaving/">When somebody leaves</a></li></ul></section><section><h2>When something is wrong</h2><ul><li><a href="../troubleshooting/">Troubleshooting</a></li><li><a href="../limits/">Limits</a></li></ul></section></nav>
+<main id="main">
+<h1>Products</h1>
+<p>If a Oneflow template has a product table, OFSF fills it with the products of the record.</p>
+<div class="table" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Used on</th><th scope="col">The products come from</th></tr></thead><tbody><tr><td>Opportunity</td><td>Opportunity products</td></tr><tr><td>Quote</td><td>Quote line items</td></tr><tr><td>Order</td><td>Order products</td></tr><tr><td>Salesforce CPQ quote</td><td>CPQ quote lines, without the optional ones</td></tr></tbody></table></div>
+<p>The page of the template shows which field fills each column: name, description, quantity, price and discount. To use other fields, press <strong>Change</strong>.</p>
+<h2 id="empty-the-table-in-oneflow">Empty the table in Oneflow<a class="here" href="#empty-the-table-in-oneflow" aria-label="Link to Empty the table in Oneflow">#</a></h2>
+<p>Templates from Oneflow’s library come with sample rows. While there are rows, yours are not added, and the page of the template says so. Delete the rows in Oneflow, publish the template, and press <strong>Refresh</strong> in Salesforce.</p>
+<h2 id="a-price-once-and-one-every-year">A price once, and one every year<a class="here" href="#a-price-once-and-one-every-year" aria-label="Link to A price once, and one every year">#</a></h2>
+<p>Switch on the second price column of the table in Oneflow. In Salesforce, press <strong>Change</strong> next to the products: there is one more column, and you choose its field on the product lines. The customer reads two totals. The discount applies only to the first price.</p>
+<h2 id="totals">Totals<a class="here" href="#totals" aria-label="Link to Totals">#</a></h2>
+<p>Oneflow calculates totals and taxes. Salesforce keeps the <strong>Total</strong> of each contract for the card, lists, reports and flows, and the <strong>Second total</strong> when there are two prices. Without a product table, the total is the amount of the record, if the contract has it in a field.</p>
+<h2 id="limits">Limits<a class="here" href="#limits" aria-label="Link to Limits">#</a></h2>
+<ul>
+<li>A contract can have 150 products at most, a limit of Oneflow. With more, the window tells you how many there are and nothing is sent.</li>
+<li>If a template has several product tables, the first empty one is filled.</li>
+<li>If the record has no products, the contract goes out without them. The window tells you before.</li>
+<li>The customer cannot change the product lines.</li>
+</ul>
+<nav class="around" aria-label="Next pages"><a class="before" href="../fields/"><span>Before</span> Fields</a><a class="next" href="../card/"><span>Next</span> The Contracts card</a></nav>
+</main>
+<aside><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#empty-the-table-in-oneflow">Empty the table in Oneflow</a></li><li><a href="#a-price-once-and-one-every-year">A price once, and one every year</a></li><li><a href="#totals">Totals</a></li><li><a href="#limits">Limits</a></li></ul></nav></aside>
+</div>
+<footer><p>OFSF is not made or supported by Oneflow AB.</p></footer>
+</body>
+</html>

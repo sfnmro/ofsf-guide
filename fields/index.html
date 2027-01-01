@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fields · OFSF guide</title>
+<meta name="description" content="Fill the contract with values from Salesforce, and get the customer’s answers back.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://sfnmro.github.io/ofsf-guide/fields/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" data-up="../" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header>
+<a class="name" href="../">OFSF guide</a>
+<div class="search" hidden><input type="search" id="search" placeholder="Search the guide" aria-label="Search the guide" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd>/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul></div>
+<button type="button" class="open" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+</header>
+<div class="page">
+<nav id="menu" aria-label="Pages"><section><h2>Set it up</h2><ul><li><a href="../install/">Install</a></li><li><a href="../connect/">Connect Oneflow</a></li><li><a href="../people/">People</a></li><li><a href="../templates/">Templates</a></li><li><a href="../fields/" aria-current="page">Fields</a></li><li><a href="../products/">Products</a></li><li><a href="../card/">The Contracts card</a></li></ul></section><section><h2>Send contracts</h2><ul><li><a href="../send/">Send a contract</a></li><li><a href="../follow/">Follow a contract</a></li><li><a href="../change/">Correct, replace or withdraw</a></li><li><a href="../lists/">Lists, reports and notifications</a></li></ul></section><section><h2>Automate</h2><ul><li><a href="../flows/">Flows</a></li></ul></section><section><h2>For administrators</h2><ul><li><a href="../advanced/">Advanced settings</a></li><li><a href="../signing-links/">Signing links</a></li><li><a href="../sharing/">Who can read contracts</a></li><li><a href="../playbooks/">Fields that don’t arrive</a></li><li><a href="../sandboxes/">Sandboxes</a></li><li><a href="../leaving/">When somebody leaves</a></li></ul></section><section><h2>When something is wrong</h2><ul><li><a href="../troubleshooting/">Troubleshooting</a></li><li><a href="../limits/">Limits</a></li></ul></section></nav>
+<main id="main">
+<h1>Fields</h1>
+<p>A Oneflow template can have data fields, such as <em>Customer</em>, <em>Amount</em> or <em>Start date</em>. On the page of the template you say which Salesforce field fills each one.</p>
+<p>No fields, or one is missing? See <a href="../playbooks/">Fields that don’t arrive</a>.</p>
+<h2 id="link-the-fields">Link the fields<a class="here" href="#link-the-fields" aria-label="Link to Link the fields">#</a></h2>
+<ol>
+<li>In the tab <strong>Templates</strong>, open the template and go to <strong>Fields</strong>.</li>
+<li>In each row, search the <strong>Salesforce field</strong> by its label or API name. You can use fields of the record and of the records above it, such as <em>Account › Billing City</em>.</li>
+<li>Press <strong>Preview</strong> to check the result on a real record, then <strong>Save</strong>.</li>
+</ol>
+<div class="table" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Column</th><th scope="col">What it means</th></tr></thead><tbody><tr><td>In the contract</td><td>The data field in Oneflow</td></tr><tr><td>Salesforce field</td><td>Where its value comes from</td></tr><tr><td>Format</td><td>How the value is written, where <a href="#formats">there is a choice</a></td></tr><tr><td>Two-way</td><td>What the customer writes in the contract is saved in Salesforce</td></tr><tr><td>Required</td><td>The contract cannot be sent while this is empty</td></tr></tbody></table></div>
+<p><strong>Each template has its own list.</strong> A new template starts filled in: with what you chose for the same fields in other templates on that object, and with Salesforce fields of the same name. Once you have saved it, changes in other templates never touch it.</p>
+<p>A contract that was already sent keeps the fields it was made with.</p>
+<h2 id="formats">Formats<a class="here" href="#formats" aria-label="Link to Formats">#</a></h2>
+<p>You choose between two ways. The list shows an example of each.</p>
+<div class="table" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Kind of field</th><th scope="col">You can choose</th></tr></thead><tbody><tr><td>Date</td><td>In words, <em>31 January 2027</em>, or in figures, <em>31/01/2027</em></td></tr><tr><td>Amount, percent, number</td><td>With its currency, percent sign and separators, or the number alone</td></tr><tr><td>Picklist</td><td>The label or the API name</td></tr><tr><td>Checkbox</td><td>A tick box, or <em>Yes</em> and <em>No</em></td></tr></tbody></table></div>
+<p>Choose <strong>Tick box</strong> when the field in Oneflow is a tick box.</p>
+<p>Dates, numbers and words follow the language of the document. Dates with a time use the time zone of your org.</p>
+<h2 id="preview">Preview<a class="here" href="#preview" aria-label="Link to Preview">#</a></h2>
+<p><strong>Preview</strong> shows what each field would say for a record you choose, with the products and the people who would sign. Empty and required fields are marked. It uses what is on the screen, even if you have not saved it, and sends nothing.</p>
+<h2 id="two-way-fields">Two-way fields<a class="here" href="#two-way-fields" aria-label="Link to Two-way fields">#</a></h2>
+<p>What the customer writes is saved in Salesforce <strong>when everybody has signed</strong>, not before.</p>
+<ul>
+<li>If the customer leaves a field empty, the value in Salesforce stays.</li>
+<li>Your validation rules and automations apply.</li>
+<li>If a value does not fit, such as <em>next week</em> in a date field, the contract says <em>Not saved</em> and why. Correct it there, or press <strong>Dismiss</strong>.</li>
+<li>Formulas, names of other records, dates with a time, addresses and formatted text cannot be two-way.</li>
+</ul>
+<p>If a field is <strong>not</strong> two-way and the customer changes it, the signed contract tells you. You decide whether to save the new value in Salesforce.</p>
+<h2 id="empty-fields">Empty fields<a class="here" href="#empty-fields" aria-label="Link to Empty fields">#</a></h2>
+<p>When somebody creates a contract, the window asks for the <strong>Required</strong> fields that are empty. Other empty fields are behind a link, and can stay empty.</p>
+<h2 id="good-to-know">Good to know<a class="here" href="#good-to-know" aria-label="Link to Good to know">#</a></h2>
+<ul>
+<li>A value can have 1,024 characters at most, a limit of Oneflow.</li>
+<li>To put two values together, or to write one in a special way, use a <strong>formula field</strong>.</li>
+<li>To show or hide a section of the contract by a value, the rule in Oneflow compares the exact text. Choose the format that matches it.</li>
+<li><strong>A field that a seller may not see</strong> in Salesforce is still shown to them in the contract if you link it. The customer reads it too.</li>
+</ul>
+<nav class="around" aria-label="Next pages"><a class="before" href="../templates/"><span>Before</span> Templates</a><a class="next" href="../products/"><span>Next</span> Products</a></nav>
+</main>
+<aside><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#link-the-fields">Link the fields</a></li><li><a href="#formats">Formats</a></li><li><a href="#preview">Preview</a></li><li><a href="#two-way-fields">Two-way fields</a></li><li><a href="#empty-fields">Empty fields</a></li><li><a href="#good-to-know">Good to know</a></li></ul></nav></aside>
+</div>
+<footer><p>OFSF is not made or supported by Oneflow AB.</p></footer>
+</body>
+</html>

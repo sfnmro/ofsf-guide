@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect Oneflow · OFSF guide</title>
+<meta name="description" content="Create a token in Oneflow, paste it in Salesforce, and you are connected.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://sfnmro.github.io/ofsf-guide/connect/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" data-up="../" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header>
+<a class="name" href="../">OFSF guide</a>
+<div class="search" hidden><input type="search" id="search" placeholder="Search the guide" aria-label="Search the guide" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd>/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul></div>
+<button type="button" class="open" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+</header>
+<div class="page">
+<nav id="menu" aria-label="Pages"><section><h2>Set it up</h2><ul><li><a href="../install/">Install</a></li><li><a href="../connect/" aria-current="page">Connect Oneflow</a></li><li><a href="../people/">People</a></li><li><a href="../templates/">Templates</a></li><li><a href="../fields/">Fields</a></li><li><a href="../products/">Products</a></li><li><a href="../card/">The Contracts card</a></li></ul></section><section><h2>Send contracts</h2><ul><li><a href="../send/">Send a contract</a></li><li><a href="../follow/">Follow a contract</a></li><li><a href="../change/">Correct, replace or withdraw</a></li><li><a href="../lists/">Lists, reports and notifications</a></li></ul></section><section><h2>Automate</h2><ul><li><a href="../flows/">Flows</a></li></ul></section><section><h2>For administrators</h2><ul><li><a href="../advanced/">Advanced settings</a></li><li><a href="../signing-links/">Signing links</a></li><li><a href="../sharing/">Who can read contracts</a></li><li><a href="../playbooks/">Fields that don’t arrive</a></li><li><a href="../sandboxes/">Sandboxes</a></li><li><a href="../leaving/">When somebody leaves</a></li></ul></section><section><h2>When something is wrong</h2><ul><li><a href="../troubleshooting/">Troubleshooting</a></li><li><a href="../limits/">Limits</a></li></ul></section></nav>
+<main id="main">
+<h1>Connect Oneflow</h1>
+<ol>
+<li>In Oneflow, open <strong>Marketplace → API tokens</strong>. The same page is also under <strong>Admin → Integrations → Custom Integration</strong>, in the tab <strong>API tokens</strong>.</li>
+<li>Generate a new token, give it a name such as <em>Salesforce</em>, and copy it. Oneflow shows it only once.</li>
+<li>In Salesforce, open the app <strong>OFSF</strong>, tab <strong>Oneflow Setup</strong>, and press <strong>Connect Oneflow</strong>.</li>
+<li>Paste the token and press <strong>Connect Oneflow</strong>. Leave the window open until it closes by itself.</li>
+</ol>
+<p>In less than a minute the page says <em>Connected to</em> and the name of your Oneflow account, and your templates are in the tab <strong>Templates</strong>.</p>
+<p>Next, <a href="../people/">add the people</a> who send contracts.</p>
+<h2 id="what-connecting-does">What connecting does<a class="here" href="#what-connecting-does" aria-label="Link to What connecting does">#</a></h2>
+<ul>
+<li>It reads your templates from Oneflow.</li>
+<li>It creates a public address in Salesforce Sites, called <em>OFSF</em>. The <a href="../signing-links/">signing links</a> use it, and Oneflow reports changes to it.</li>
+<li>It asks Oneflow to report every change of a contract, so that Salesforce is up to date in seconds.</li>
+<li>It shares the folder with the contract reports with your colleagues.</li>
+<li>It makes you the <a href="../advanced/#oneflow-administrator">Oneflow administrator</a> of this org.</li>
+</ul>
+<p>The token belongs to your whole Oneflow account. Nobody can read it again in Salesforce, not even you. Each contract is still sent in the name of the person who sends it.</p>
+<h2 id="use-another-token">Use another token<a class="here" href="#use-another-token" aria-label="Link to Use another token">#</a></h2>
+<p>In <strong>Oneflow Setup</strong>, press <strong>Change</strong> at the top and paste the new token. The old one keeps working until Oneflow has accepted the new one. Contracts that were waiting go on by themselves.</p>
+<h2 id="when-salesforce-does-not-allow-a-step">When Salesforce does not allow a step<a class="here" href="#when-salesforce-does-not-allow-a-step" aria-label="Link to When Salesforce does not allow a step">#</a></h2>
+<p>Some orgs restrict what an administrator’s page may change. Then Oneflow Setup says <em>Changes arrive every 15 minutes: live updates are off</em>. Contracts work all the same. To get changes in seconds, press <strong>Turn on</strong>. If the message comes back, do these steps by hand:</p>
+<ol>
+<li><strong>The site.</strong> In Salesforce Setup, open <strong>Sites</strong> and press <strong>New</strong>. Label and name <code>OFSF</code>, path <code>ofsf</code>, home page <code>Sign</code> from OFSF, active. Give its guest user the permission set <em>OFSF Site Visitor</em>.</li>
+<li><strong>Its address.</strong> In <strong>Remote Site Settings</strong>, add the secure address of that site.</li>
+<li>Back in <strong>Oneflow Setup</strong>, press <strong>Turn on</strong>.</li>
+<li><strong>The user who saves the changes.</strong> With Salesforce’s developer tools, deploy a <code>PlatformEventSubscriberConfig</code> for the trigger <code>ofsf__WakeTrigger</code>, with the Oneflow administrator as its user.</li>
+<li><strong>The reports.</strong> In <strong>Reports</strong>, share the folder <em>Oneflow Contracts</em> with everybody who uses OFSF.</li>
+</ol>
+<nav class="around" aria-label="Next pages"><a class="before" href="../install/"><span>Before</span> Install</a><a class="next" href="../people/"><span>Next</span> People</a></nav>
+</main>
+<aside><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-connecting-does">What connecting does</a></li><li><a href="#use-another-token">Use another token</a></li><li><a href="#when-salesforce-does-not-allow-a-step">When Salesforce does not allow a step</a></li></ul></nav></aside>
+</div>
+<footer><p>OFSF is not made or supported by Oneflow AB.</p></footer>
+</body>
+</html>

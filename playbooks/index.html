@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fields that don’t arrive · OFSF guide</title>
+<meta name="description" content="What to do in Oneflow when a template has no fields in Salesforce, or one is missing.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://sfnmro.github.io/ofsf-guide/playbooks/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" data-up="../" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header>
+<a class="name" href="../">OFSF guide</a>
+<div class="search" hidden><input type="search" id="search" placeholder="Search the guide" aria-label="Search the guide" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd>/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul></div>
+<button type="button" class="open" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+</header>
+<div class="page">
+<nav id="menu" aria-label="Pages"><section><h2>Set it up</h2><ul><li><a href="../install/">Install</a></li><li><a href="../connect/">Connect Oneflow</a></li><li><a href="../people/">People</a></li><li><a href="../templates/">Templates</a></li><li><a href="../fields/">Fields</a></li><li><a href="../products/">Products</a></li><li><a href="../card/">The Contracts card</a></li></ul></section><section><h2>Send contracts</h2><ul><li><a href="../send/">Send a contract</a></li><li><a href="../follow/">Follow a contract</a></li><li><a href="../change/">Correct, replace or withdraw</a></li><li><a href="../lists/">Lists, reports and notifications</a></li></ul></section><section><h2>Automate</h2><ul><li><a href="../flows/">Flows</a></li></ul></section><section><h2>For administrators</h2><ul><li><a href="../advanced/">Advanced settings</a></li><li><a href="../signing-links/">Signing links</a></li><li><a href="../sharing/">Who can read contracts</a></li><li><a href="../playbooks/" aria-current="page">Fields that don’t arrive</a></li><li><a href="../sandboxes/">Sandboxes</a></li><li><a href="../leaving/">When somebody leaves</a></li></ul></section><section><h2>When something is wrong</h2><ul><li><a href="../troubleshooting/">Troubleshooting</a></li><li><a href="../limits/">Limits</a></li></ul></section></nav>
+<main id="main">
+<h1>Fields that don’t arrive</h1>
+<p>You need this page when a template says <em>No fields came from Oneflow</em>, or when a field you made in Oneflow is not in the list.</p>
+<p>Oneflow has two kinds of data fields:</p>
+<div class="table" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Kind</th><th scope="col">Does it reach Salesforce?</th></tr></thead><tbody><tr><td><strong>Local fields</strong>, made inside one template</td><td>No</td></tr><tr><td><strong>Playbook fields</strong>, made under <strong>Admin → Playbooks</strong></td><td>Yes, when the playbook is connected to a blueprint</td></tr></tbody></table></div>
+<p>A blueprint is the list of fields that an integration may read and write.</p>
+<h2 id="1-make-a-blueprint-once">1. Make a blueprint, once<a class="here" href="#1-make-a-blueprint-once" aria-label="Link to 1. Make a blueprint, once">#</a></h2>
+<ol>
+<li>In Oneflow, open <strong>Admin → Integrations → Custom Integration → Integration blueprints</strong> and press <strong>Create integration blueprint</strong>.</li>
+<li>Open it, go to the tab <strong>Integration fields</strong> and add your fields.</li>
+</ol>
+<p>One blueprint is enough for many playbooks: put all your fields in it.</p>
+<h2 id="2-connect-the-playbook">2. Connect the playbook<a class="here" href="#2-connect-the-playbook" aria-label="Link to 2. Connect the playbook">#</a></h2>
+<ol>
+<li>In <strong>Admin → Playbooks</strong>, open the playbook, go to the tab <strong>Connected integrations</strong> and press <strong>Connect an integration blueprint</strong>.</li>
+<li>Choose the blueprint. Under <em>Add fields automatically from this blueprint</em>, choose <strong>Add all fields from the blueprint</strong>.</li>
+<li>Go to the tab <strong>Data fields</strong>. Every field needs something under <em>Connected integration fields</em>. If one shows a dash, press <strong>Map fields</strong> and choose its field.</li>
+</ol>
+<h2 id="3-use-it-in-the-template">3. Use it in the template<a class="here" href="#3-use-it-in-the-template" aria-label="Link to 3. Use it in the template">#</a></h2>
+<ol>
+<li>Open the template, panel <strong>Data fields</strong>. Under <strong>Playbook fields</strong>, choose the playbook.</li>
+<li>Drag the fields to where they belong, and publish the template.</li>
+<li>In Salesforce, press <strong>Refresh</strong> in the tab <strong>Templates</strong>. The fields are there, ready to be <a href="../fields/">linked</a>.</li>
+</ol>
+<p>If your template has no fields at all, there is nothing to do.</p>
+<nav class="around" aria-label="Next pages"><a class="before" href="../sharing/"><span>Before</span> Who can read contracts</a><a class="next" href="../sandboxes/"><span>Next</span> Sandboxes</a></nav>
+</main>
+<aside><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#1-make-a-blueprint-once">1. Make a blueprint, once</a></li><li><a href="#2-connect-the-playbook">2. Connect the playbook</a></li><li><a href="#3-use-it-in-the-template">3. Use it in the template</a></li></ul></nav></aside>
+</div>
+<footer><p>OFSF is not made or supported by Oneflow AB.</p></footer>
+</body>
+</html>

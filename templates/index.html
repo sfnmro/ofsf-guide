@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Templates · OFSF guide</title>
+<meta name="description" content="Choose which Oneflow templates you use, on which object, and who signs.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://sfnmro.github.io/ofsf-guide/templates/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" data-up="../" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header>
+<a class="name" href="../">OFSF guide</a>
+<div class="search" hidden><input type="search" id="search" placeholder="Search the guide" aria-label="Search the guide" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd>/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul></div>
+<button type="button" class="open" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+</header>
+<div class="page">
+<nav id="menu" aria-label="Pages"><section><h2>Set it up</h2><ul><li><a href="../install/">Install</a></li><li><a href="../connect/">Connect Oneflow</a></li><li><a href="../people/">People</a></li><li><a href="../templates/" aria-current="page">Templates</a></li><li><a href="../fields/">Fields</a></li><li><a href="../products/">Products</a></li><li><a href="../card/">The Contracts card</a></li></ul></section><section><h2>Send contracts</h2><ul><li><a href="../send/">Send a contract</a></li><li><a href="../follow/">Follow a contract</a></li><li><a href="../change/">Correct, replace or withdraw</a></li><li><a href="../lists/">Lists, reports and notifications</a></li></ul></section><section><h2>Automate</h2><ul><li><a href="../flows/">Flows</a></li></ul></section><section><h2>For administrators</h2><ul><li><a href="../advanced/">Advanced settings</a></li><li><a href="../signing-links/">Signing links</a></li><li><a href="../sharing/">Who can read contracts</a></li><li><a href="../playbooks/">Fields that don’t arrive</a></li><li><a href="../sandboxes/">Sandboxes</a></li><li><a href="../leaving/">When somebody leaves</a></li></ul></section><section><h2>When something is wrong</h2><ul><li><a href="../troubleshooting/">Troubleshooting</a></li><li><a href="../limits/">Limits</a></li></ul></section></nav>
+<main id="main">
+<h1>Templates</h1>
+<p>You write the contracts in Oneflow. In Salesforce you say where each template is used, who signs, and <a href="../fields/">where its fields come from</a>.</p>
+<h2 id="connect-a-template">Connect a template<a class="here" href="#connect-a-template" aria-label="Link to Connect a template">#</a></h2>
+<ol>
+<li>Open the tab <strong>Templates</strong> and choose a template.</li>
+<li>Check <a href="#used-on"><strong>Used on</strong></a>, <a href="#customer-signs"><strong>Customer signs</strong></a> and <a href="#we-sign"><strong>We sign</strong></a>. OFSF has already filled in what it could guess.</li>
+<li>Check <a href="../fields/">the fields</a>, and <a href="../products/">the products</a> if the template has a product table.</li>
+<li>Press <strong>Preview</strong> and choose a record, to see what the contract would say. Nothing is sent.</li>
+<li>Switch on <strong>In use</strong> and press <strong>Save</strong>.</li>
+</ol>
+<p>The first time you use an object, <a href="../card/">put the Contracts card on its page</a>.</p>
+<h2 id="used-on">Used on<a class="here" href="#used-on" aria-label="Link to Used on">#</a></h2>
+<p>The object people start the contract from: opportunity, account, quote, order, or an object of your own. Search it by its label or its API name.</p>
+<p>A template is used on one object. For the same contract on two objects, you need two templates in Oneflow.</p>
+<h2 id="customer-signs">Customer signs<a class="here" href="#customer-signs" aria-label="Link to Customer signs">#</a></h2>
+<p>Who signs for the customer. On an opportunity:</p>
+<div class="table" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Choice</th><th scope="col">Who signs</th></tr></thead><tbody><tr><td>Primary contact</td><td>The primary contact role. If none is marked as primary, the first contact role</td></tr><tr><td>All contact roles</td><td>Every contact role</td></tr><tr><td>A contact role…</td><td>The contacts with the role you choose, such as <em>Decision Maker</em></td></tr><tr><td>A contact field…</td><td>The contact in a lookup field: on the record, or on a record it points to, such as the account</td></tr></tbody></table></div>
+<p>On other objects you see only the choices that make sense there.</p>
+<p>The seller sees the result before sending, and can tick other contacts of the customer.</p>
+<p><strong>You have a rule of your own?</strong> Add a lookup field to Contact on your object, fill it with a flow, and choose it under <strong>A contact field…</strong>. If a flow creates the contract, it can also name the people itself, with <a href="../flows/#create-a-contract">Signers</a>.</p>
+<h2 id="we-sign">We sign<a class="here" href="#we-sign" aria-label="Link to We sign">#</a></h2>
+<p>Who signs for your company:</p>
+<div class="table" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Choice</th><th scope="col">Who signs</th></tr></thead><tbody><tr><td>Record owner</td><td>Whoever owns the record</td></tr><tr><td>A person…</td><td>Always the same colleague. Only people who are in Oneflow are in the list</td></tr><tr><td>A user field of the record</td><td>The colleague named there, such as a <em>Sales director</em> field</td></tr><tr><td>Nobody, only the customer signs</td><td>Nobody. Also for a template that already has your signature</td></tr></tbody></table></div>
+<p>If the user field is empty, the contract is not sent, and says that nobody signs for you.</p>
+<h2 id="oneflow-emails-the-contract">Oneflow emails the contract<a class="here" href="#oneflow-emails-the-contract" aria-label="Link to Oneflow emails the contract">#</a></h2>
+<ul>
+<li><strong>On:</strong> Oneflow writes to the customer, with your branding in Oneflow.</li>
+<li><strong>Off:</strong> nobody writes to the customer. The seller gives them the signing link.</li>
+</ul>
+<p>The seller can copy the signing link in both cases.</p>
+<p>With Oneflow’s <strong>standard signature</strong> the switch is on and cannot be changed: customers can sign that way only from Oneflow’s own email. To send the link yourself, choose another way of signing in the Oneflow template, such as the drawn signature.</p>
+<p>If the template also allows text messages, <strong>Send by</strong> lets you choose between email, SMS and both.</p>
+<h2 id="contract-name">Contract name<a class="here" href="#contract-name" aria-label="Link to Contract name">#</a></h2>
+<p>What the contract is called: the customer reads it in the email and in the document, and you read it in your lists. Leave it empty to use the name of the template.</p>
+<h2 id="workspace">Workspace<a class="here" href="#workspace" aria-label="Link to Workspace">#</a></h2>
+<p>You see it only when the template is shared between several Oneflow workspaces. With <strong>The seller’s own</strong>, the contract goes to the first workspace where the seller may create contracts.</p>
+<h2 id="what-you-change-in-oneflow">What you change in Oneflow<a class="here" href="#what-you-change-in-oneflow" aria-label="Link to What you change in Oneflow">#</a></h2>
+<p>The text, the design and the sections. How people sign, and how long they have. When the contract ends or renews. Who has to approve it first. The language, which also decides how dates and amounts are written.</p>
+<p>OFSF reads the templates again every hour. To see a change at once, press <strong>Refresh</strong> on the list.</p>
+<h2 id="no-fields-came-from-oneflow">No fields came from Oneflow<a class="here" href="#no-fields-came-from-oneflow" aria-label="Link to No fields came from Oneflow">#</a></h2>
+<p>The page of a template says so when Oneflow does not send its fields. They were made inside the template, or their playbook is not connected. <a href="../playbooks/">Fields that don’t arrive</a> has the steps.</p>
+<h2 id="a-template-is-missing">A template is missing<a class="here" href="#a-template-is-missing" aria-label="Link to A template is missing">#</a></h2>
+<p>It must be <strong>published</strong> in Oneflow. A template that is switched off or deleted there moves to <em>Not published in Oneflow</em>, and nobody can use it until it is published again. If it was in use, the Oneflow administrator gets a notification.</p>
+<nav class="around" aria-label="Next pages"><a class="before" href="../people/"><span>Before</span> People</a><a class="next" href="../fields/"><span>Next</span> Fields</a></nav>
+</main>
+<aside><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#connect-a-template">Connect a template</a></li><li><a href="#used-on">Used on</a></li><li><a href="#customer-signs">Customer signs</a></li><li><a href="#we-sign">We sign</a></li><li><a href="#oneflow-emails-the-contract">Oneflow emails the contract</a></li><li><a href="#contract-name">Contract name</a></li><li><a href="#workspace">Workspace</a></li><li><a href="#what-you-change-in-oneflow">What you change in Oneflow</a></li><li><a href="#no-fields-came-from-oneflow">No fields came from Oneflow</a></li><li><a href="#a-template-is-missing">A template is missing</a></li></ul></nav></aside>
+</div>
+<footer><p>OFSF is not made or supported by Oneflow AB.</p></footer>
+</body>
+</html>

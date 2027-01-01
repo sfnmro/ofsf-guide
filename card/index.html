@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Contracts card · OFSF guide</title>
+<meta name="description" content="Put the card on one record page, on many, or only for some apps, profiles and record types.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://sfnmro.github.io/ofsf-guide/card/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" data-up="../" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header>
+<a class="name" href="../">OFSF guide</a>
+<div class="search" hidden><input type="search" id="search" placeholder="Search the guide" aria-label="Search the guide" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd>/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul></div>
+<button type="button" class="open" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+</header>
+<div class="page">
+<nav id="menu" aria-label="Pages"><section><h2>Set it up</h2><ul><li><a href="../install/">Install</a></li><li><a href="../connect/">Connect Oneflow</a></li><li><a href="../people/">People</a></li><li><a href="../templates/">Templates</a></li><li><a href="../fields/">Fields</a></li><li><a href="../products/">Products</a></li><li><a href="../card/" aria-current="page">The Contracts card</a></li></ul></section><section><h2>Send contracts</h2><ul><li><a href="../send/">Send a contract</a></li><li><a href="../follow/">Follow a contract</a></li><li><a href="../change/">Correct, replace or withdraw</a></li><li><a href="../lists/">Lists, reports and notifications</a></li></ul></section><section><h2>Automate</h2><ul><li><a href="../flows/">Flows</a></li></ul></section><section><h2>For administrators</h2><ul><li><a href="../advanced/">Advanced settings</a></li><li><a href="../signing-links/">Signing links</a></li><li><a href="../sharing/">Who can read contracts</a></li><li><a href="../playbooks/">Fields that don’t arrive</a></li><li><a href="../sandboxes/">Sandboxes</a></li><li><a href="../leaving/">When somebody leaves</a></li></ul></section><section><h2>When something is wrong</h2><ul><li><a href="../troubleshooting/">Troubleshooting</a></li><li><a href="../limits/">Limits</a></li></ul></section></nav>
+<main id="main">
+<h1>The Contracts card</h1>
+<p>The Contracts card shows the contracts of a record, and has the button <strong>New contract</strong>. You put it on your pages with Salesforce’s own page builder. You need the permission <em>Customize Application</em>.</p>
+<h2 id="put-it-on-a-page">Put it on a page<a class="here" href="#put-it-on-a-page" aria-label="Link to Put it on a page">#</a></h2>
+<ol>
+<li><p>Open a record, for example an opportunity. Press the gear at the top right, then <strong>Edit Page</strong>.</p>
+</li>
+<li><p>On the left, search <strong>Contracts</strong>. It is under <strong>Custom - Managed</strong>. Drag it to where you want it.</p>
+<p><img src="../pictures/card-palette.png" alt="The Lightning App Builder with Contracts in the list of components" width="940" height="400" loading="lazy"></p>
+</li>
+<li><p>Press <strong>Save</strong>.</p>
+</li>
+<li><p>If Salesforce asks, press <strong>Activate</strong> and <a href="#choose-who-sees-the-page">choose who sees the page</a>. If the page was already active, you are done: your colleagues see the card as soon as they reload.</p>
+</li>
+</ol>
+<p>The card needs a template that is <a href="../templates/">in use</a> on that object. Until then it says <em>No template is used on</em> that object <em>yet</em>.</p>
+<h2 id="choose-who-sees-the-page">Choose who sees the page<a class="here" href="#choose-who-sees-the-page" aria-label="Link to Choose who sees the page">#</a></h2>
+<p>When you activate a page, Salesforce has three levels. The more precise one wins.</p>
+<p><img src="../pictures/card-levels.png" alt="The three levels in Salesforce’s Activation window" width="942" height="371" loading="lazy"></p>
+<div class="table" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Tab</th><th scope="col">Who sees the page</th><th scope="col">Button</th></tr></thead><tbody><tr><td>Org Default</td><td>Everybody, unless one of the other two applies</td><td><strong>Assign as Org Default</strong></td></tr><tr><td>App Default</td><td>Everybody, in the apps you choose</td><td><strong>Assign as App Default</strong></td></tr><tr><td>App, Record Type, and Profile</td><td>Only that combination of app, record type and profile</td><td><strong>Assign to Apps, Record Types, and Profiles</strong></td></tr></tbody></table></div>
+<p>Choose <strong>Desktop and phone</strong> when Salesforce asks for the form factor.</p>
+<p>In some of Salesforce’s own apps, such as <em>Sales</em>, an object can have a page of its own that comes before the org default. If your colleagues don’t see the card there, assign the page as <strong>App Default</strong> for that app too.</p>
+<h2 id="you-have-many-pages">You have many pages<a class="here" href="#you-have-many-pages" aria-label="Link to You have many pages">#</a></h2>
+<p>The card must be on each page that should show it. There is no switch for all of them, because Salesforce has none.</p>
+<ol>
+<li>In Salesforce Setup, open <strong>Object Manager</strong>, choose the object, then <strong>Lightning Record Pages</strong>. The list has every page of the object, and where each one is assigned.</li>
+<li>For each page that should have the card, open it, press <strong>Edit</strong>, add <strong>Contracts</strong> and press <strong>Save</strong>. Pages that are already active need nothing else.</li>
+</ol>
+<p>To show the card only to some people on a page that everybody uses, select the card in the page builder and press <strong>Add Filter</strong> under <strong>Set Component Visibility</strong>.</p>
+<h2 id="find-the-page-somebody-sees">Find the page somebody sees<a class="here" href="#find-the-page-somebody-sees" aria-label="Link to Find the page somebody sees">#</a></h2>
+<ol>
+<li><p>In <strong>Object Manager</strong>, choose the object, then <strong>Lightning Record Pages → View Page Assignments</strong>.</p>
+</li>
+<li><p>Under <strong>Look Up an Assignment</strong>, choose the app, the record type and the profile of that person, and press <strong>Find Page</strong>.</p>
+<p><img src="../pictures/card-lookup.png" alt="Look Up an Assignment in Salesforce Setup" width="740" height="163" loading="lazy"></p>
+</li>
+<li><p>Salesforce names the page. Check that the card is on that one.</p>
+</li>
+</ol>
+<h2 id="the-card-still-does-not-show">The card still does not show<a class="here" href="#the-card-still-does-not-show" aria-label="Link to The card still does not show">#</a></h2>
+<div class="table" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Check</th><th scope="col">What to do</th></tr></thead><tbody><tr><td>The person has access to OFSF</td><td>Without it they see nothing, not even an empty card. <a href="../people/">Add them</a></td></tr><tr><td>The page is the one they see</td><td><a href="#find-the-page-somebody-sees">Find the page</a></td></tr><tr><td>A filter on the card or on its tab</td><td>Look at <strong>Set Component Visibility</strong> in the page builder</td></tr><tr><td>The card is there, without <strong>New contract</strong></td><td>The card says what is missing: the connection, or a template in use on this object. If it says nothing, the person cannot edit the record</td></tr></tbody></table></div>
+<h2 id="what-the-card-shows-on-each-object">What the card shows on each object<a class="here" href="#what-the-card-shows-on-each-object" aria-label="Link to What the card shows on each object">#</a></h2>
+<div class="table" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Object</th><th scope="col">Contracts</th></tr></thead><tbody><tr><td>Opportunity</td><td>Its own, and those of its quotes and orders</td></tr><tr><td>Account</td><td>All the contracts of the customer that the person may see</td></tr><tr><td>Any other object</td><td>Its own</td></tr></tbody></table></div>
+<nav class="around" aria-label="Next pages"><a class="before" href="../products/"><span>Before</span> Products</a><a class="next" href="../send/"><span>Next</span> Send a contract</a></nav>
+</main>
+<aside><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#put-it-on-a-page">Put it on a page</a></li><li><a href="#choose-who-sees-the-page">Choose who sees the page</a></li><li><a href="#you-have-many-pages">You have many pages</a></li><li><a href="#find-the-page-somebody-sees">Find the page somebody sees</a></li><li><a href="#the-card-still-does-not-show">The card still does not show</a></li><li><a href="#what-the-card-shows-on-each-object">What the card shows on each object</a></li></ul></nav></aside>
+</div>
+<footer><p>OFSF is not made or supported by Oneflow AB.</p></footer>
+</body>
+</html>

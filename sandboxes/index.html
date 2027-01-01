@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandboxes · OFSF guide</title>
+<meta name="description" content="Test without touching real contracts or writing to real customers.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://sfnmro.github.io/ofsf-guide/sandboxes/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" data-up="../" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header>
+<a class="name" href="../">OFSF guide</a>
+<div class="search" hidden><input type="search" id="search" placeholder="Search the guide" aria-label="Search the guide" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd>/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul></div>
+<button type="button" class="open" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+</header>
+<div class="page">
+<nav id="menu" aria-label="Pages"><section><h2>Set it up</h2><ul><li><a href="../install/">Install</a></li><li><a href="../connect/">Connect Oneflow</a></li><li><a href="../people/">People</a></li><li><a href="../templates/">Templates</a></li><li><a href="../fields/">Fields</a></li><li><a href="../products/">Products</a></li><li><a href="../card/">The Contracts card</a></li></ul></section><section><h2>Send contracts</h2><ul><li><a href="../send/">Send a contract</a></li><li><a href="../follow/">Follow a contract</a></li><li><a href="../change/">Correct, replace or withdraw</a></li><li><a href="../lists/">Lists, reports and notifications</a></li></ul></section><section><h2>Automate</h2><ul><li><a href="../flows/">Flows</a></li></ul></section><section><h2>For administrators</h2><ul><li><a href="../advanced/">Advanced settings</a></li><li><a href="../signing-links/">Signing links</a></li><li><a href="../sharing/">Who can read contracts</a></li><li><a href="../playbooks/">Fields that don’t arrive</a></li><li><a href="../sandboxes/" aria-current="page">Sandboxes</a></li><li><a href="../leaving/">When somebody leaves</a></li></ul></section><section><h2>When something is wrong</h2><ul><li><a href="../troubleshooting/">Troubleshooting</a></li><li><a href="../limits/">Limits</a></li></ul></section></nav>
+<main id="main">
+<h1>Sandboxes</h1>
+<h2 id="after-you-create-or-refresh-a-sandbox">After you create or refresh a sandbox<a class="here" href="#after-you-create-or-refresh-a-sandbox" aria-label="Link to After you create or refresh a sandbox">#</a></h2>
+<p>The sandbox does not touch your real contracts. Oneflow Setup says <em>This org is a copy of another</em>, and nothing is sent or changed until you connect it.</p>
+<h2 id="connect-it">Connect it<a class="here" href="#connect-it" aria-label="Link to Connect it">#</a></h2>
+<p><a href="../connect/">Connect it</a> with a token, like production. If you can, use a separate Oneflow account for tests: with the account of production, the contracts you create in the sandbox are real contracts in Oneflow.</p>
+<h2 id="customers-receive-nothing">Customers receive nothing<a class="here" href="#customers-receive-nothing" aria-label="Link to Customers receive nothing">#</a></h2>
+<p>In a sandbox, Oneflow’s emails go to the person who sends the contract, not to the customer. The window reminds you before you send.</p>
+<p>To write to real addresses, switch on <strong>Send to real customers</strong> in <strong>Oneflow Setup → Advanced</strong>. It is off again after the next refresh.</p>
+<nav class="around" aria-label="Next pages"><a class="before" href="../playbooks/"><span>Before</span> Fields that don’t arrive</a><a class="next" href="../leaving/"><span>Next</span> When somebody leaves</a></nav>
+</main>
+<aside><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#after-you-create-or-refresh-a-sandbox">After you create or refresh a sandbox</a></li><li><a href="#connect-it">Connect it</a></li><li><a href="#customers-receive-nothing">Customers receive nothing</a></li></ul></nav></aside>
+</div>
+<footer><p>OFSF is not made or supported by Oneflow AB.</p></footer>
+</body>
+</html>

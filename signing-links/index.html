@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signing links · OFSF guide</title>
+<meta name="description" content="What the links do, who can use them, and how to put them on your own domain.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://sfnmro.github.io/ofsf-guide/signing-links/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" data-up="../" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header>
+<a class="name" href="../">OFSF guide</a>
+<div class="search" hidden><input type="search" id="search" placeholder="Search the guide" aria-label="Search the guide" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd>/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul></div>
+<button type="button" class="open" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+</header>
+<div class="page">
+<nav id="menu" aria-label="Pages"><section><h2>Set it up</h2><ul><li><a href="../install/">Install</a></li><li><a href="../connect/">Connect Oneflow</a></li><li><a href="../people/">People</a></li><li><a href="../templates/">Templates</a></li><li><a href="../fields/">Fields</a></li><li><a href="../products/">Products</a></li><li><a href="../card/">The Contracts card</a></li></ul></section><section><h2>Send contracts</h2><ul><li><a href="../send/">Send a contract</a></li><li><a href="../follow/">Follow a contract</a></li><li><a href="../change/">Correct, replace or withdraw</a></li><li><a href="../lists/">Lists, reports and notifications</a></li></ul></section><section><h2>Automate</h2><ul><li><a href="../flows/">Flows</a></li></ul></section><section><h2>For administrators</h2><ul><li><a href="../advanced/">Advanced settings</a></li><li><a href="../signing-links/" aria-current="page">Signing links</a></li><li><a href="../sharing/">Who can read contracts</a></li><li><a href="../playbooks/">Fields that don’t arrive</a></li><li><a href="../sandboxes/">Sandboxes</a></li><li><a href="../leaving/">When somebody leaves</a></li></ul></section><section><h2>When something is wrong</h2><ul><li><a href="../troubleshooting/">Troubleshooting</a></li><li><a href="../limits/">Limits</a></li></ul></section></nav>
+<main id="main">
+<h1>Signing links</h1>
+<p>Each customer has one link to their contract. It works until they have signed, and after that it opens the signed contract. Links that come from Oneflow itself stop working after a few hours; these don’t.</p>
+<ul>
+<li><strong>Copy link</strong> on the card copies it.</li>
+<li>In email templates and flows, it is the field <strong>Signing link</strong> of the <em>Signer</em>. Give that field only to the people who need it.</li>
+<li>If you replace a contract, the link the customer already has opens the new one.</li>
+<li>Links start with an address of Salesforce. To change that, see <a href="#use-your-own-address">Use your own address</a>.</li>
+</ul>
+<h2 id="who-can-use-a-link">Who can use a link<a class="here" href="#who-can-use-a-link" aria-label="Link to Who can use a link">#</a></h2>
+<p><strong>Whoever has the link can sign as that person.</strong> With a drawn signature nothing else is asked, so send each link only to its person.</p>
+<p>If somebody else signs instead, or their email address changes, the old link stops working and there is a new one.</p>
+<p>For contracts that matter, ask people to prove who they are. In the Oneflow template, choose <em>SMS</em> or an electronic identity as the way of signing. The link then opens the contract, and signing takes a code on their phone or their identity.</p>
+<p>With Oneflow’s <strong>standard signature</strong> there is no link to copy before everybody has signed: customers can sign only from Oneflow’s own email.</p>
+<h2 id="use-your-own-address">Use your own address<a class="here" href="#use-your-own-address" aria-label="Link to Use your own address">#</a></h2>
+<p>Links start with the address of a Salesforce site, such as <code>https://yourcompany.my.salesforce-sites.com/ofsf</code>. You can put them on a domain of yours, such as <code>https://sign.example.com</code>. You do it once, in Salesforce and in your DNS. The work is short, but the waiting times can add up to a day or two.</p>
+<h3 id="what-you-need">What you need<a class="here" href="#what-you-need" aria-label="Link to What you need">#</a></h3>
+<ul>
+<li>Salesforce Enterprise, Performance or Unlimited Edition. You do this in <strong>production</strong>.</li>
+<li>OFSF already <a href="../connect/">connected</a>, because connecting creates the site.</li>
+<li>A subdomain that is not used for anything else, such as <code>sign.example.com</code>, and access to its DNS.</li>
+<li>An HTTPS certificate for that name, signed by a certificate authority. A wildcard certificate for <code>*.example.com</code> is fine. Salesforce’s own content network, which brings its certificate with it, is not available for this kind of site.</li>
+</ul>
+<h3 id="1-point-the-name-to-salesforce">1. Point the name to Salesforce<a class="here" href="#1-point-the-name-to-salesforce" aria-label="Link to 1. Point the name to Salesforce">#</a></h3>
+<ol>
+<li><p>In Salesforce Setup, search <strong>Domains</strong> and open it. Press <strong>Add a Domain</strong>. At the top of the page is the target for your DNS. It looks like this, with the ID of your org in the middle:</p>
+<p><code>sign.example.com.00dxxxxxxxxxxxxxxx.live.siteforce.com</code></p>
+</li>
+<li><p>In your DNS, add a <strong>CNAME</strong> record for <code>sign.example.com</code> with that target. With Cloudflare, set it to <strong>DNS only</strong>, not <em>Proxied</em>.</p>
+</li>
+</ol>
+<p>Salesforce accepts the domain when it sees the record. Salesforce says that can take up to 20 hours.</p>
+<h3 id="2-put-the-certificate-in-salesforce">2. Put the certificate in Salesforce<a class="here" href="#2-put-the-certificate-in-salesforce" aria-label="Link to 2. Put the certificate in Salesforce">#</a></h3>
+<ol>
+<li>In Salesforce Setup, open <strong>Certificate and Key Management</strong> and press <strong>Create CA-Signed Certificate</strong>. Write <code>sign.example.com</code> as the <strong>Common Name</strong>, fill in the rest and save.</li>
+<li>Open the certificate, press <strong>Download Certificate Signing Request</strong>, and send the file to your certificate authority.</li>
+<li>When you have the signed certificate, press <strong>Upload Signed Certificate</strong> on the same page. Its status becomes <em>Active</em>.</li>
+</ol>
+<p>Already have a certificate for that name? Salesforce can <a href="https://help.salesforce.com/s/articleView?id=platform.domain_mgmt_cert_prereqs.htm&amp;type=5" rel="noopener">import it</a>.</p>
+<h3 id="3-add-the-domain">3. Add the domain<a class="here" href="#3-add-the-domain" aria-label="Link to 3. Add the domain">#</a></h3>
+<ol>
+<li>Go back to <strong>Domains → Add a Domain</strong> and write <code>sign.example.com</code>.</li>
+<li>Under <strong>Domain Configuration Option</strong>, choose <strong>Serve the domain with your HTTPS certificate on Salesforce servers</strong>, and choose your certificate.</li>
+<li>If you see <strong>Associated Org</strong>, choose <strong>Production</strong>. Save.</li>
+</ol>
+<p>If Salesforce says that it cannot verify the domain, the DNS has not arrived yet. Wait and try again.</p>
+<h3 id="4-connect-the-domain-to-the-ofsf-site">4. Connect the domain to the OFSF site<a class="here" href="#4-connect-the-domain-to-the-ofsf-site" aria-label="Link to 4. Connect the domain to the OFSF site">#</a></h3>
+<ol>
+<li>In Salesforce Setup, open <strong>Custom URLs</strong> and press <strong>New Custom URL</strong>.</li>
+<li>Choose the domain <code>sign.example.com</code> and the site <strong>OFSF</strong>. For the path, write <code>/</code>.</li>
+<li>Save. Salesforce now prepares the domain. It says this takes 4 to 14 hours, and sends you an email when it is done.</li>
+</ol>
+<h3 id="5-activate-it">5. Activate it<a class="here" href="#5-activate-it" aria-label="Link to 5. Activate it">#</a></h3>
+<p>In <strong>Domains</strong>, press <strong>Activate</strong> next to your domain. After 5 to 10 minutes its status is <em>Completed</em>.</p>
+<h3 id="6-use-it-in-ofsf">6. Use it in OFSF<a class="here" href="#6-use-it-in-ofsf" aria-label="Link to 6. Use it in OFSF">#</a></h3>
+<ol>
+<li>In <strong>Oneflow Setup → Advanced</strong>, press <strong>Change</strong> next to <strong>Address of the signing links</strong>.</li>
+<li>Write <code>sign.example.com</code> and save.</li>
+</ol>
+<p>OFSF accepts the address only if its signing page answers there. If it says that the page does not answer, open <code>https://sign.example.com</code> in a browser: you should see <em>This link no longer works</em>, a sentence of OFSF. Anything else means that one of the steps above is not finished.</p>
+<p>From now on <strong>Copy link</strong> gives the new address. <strong>Links you have already sent keep working</strong>, at the old address.</p>
+<h3 id="later">Later<a class="here" href="#later" aria-label="Link to Later">#</a></h3>
+<ul>
+<li><strong>Renew the certificate before it expires.</strong> With an expired certificate, customers see a warning instead of their contract. Salesforce describes <a href="https://help.salesforce.com/s/articleView?id=platform.domain_mgmt_cert_update.htm&amp;type=5" rel="noopener">how to replace it</a>.</li>
+<li><strong>To go back</strong>, press <strong>Change</strong> again and choose <strong>Use Salesforce’s address</strong>. Keep the domain running until the customers who have a link with your address have signed.</li>
+<li><strong>If a firewall or a content network of yours stands in front of the domain</strong>, the steps are different: see <a href="https://help.salesforce.com/s/articleView?id=platform.domain_mgmt_external_host.htm&amp;type=5" rel="noopener">Salesforce’s page about third-party services</a>.</li>
+</ul>
+<nav class="around" aria-label="Next pages"><a class="before" href="../advanced/"><span>Before</span> Advanced settings</a><a class="next" href="../sharing/"><span>Next</span> Who can read contracts</a></nav>
+</main>
+<aside><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#who-can-use-a-link">Who can use a link</a></li><li><a href="#use-your-own-address">Use your own address</a></li><li class="under"><a href="#what-you-need">What you need</a></li><li class="under"><a href="#1-point-the-name-to-salesforce">1. Point the name to Salesforce</a></li><li class="under"><a href="#2-put-the-certificate-in-salesforce">2. Put the certificate in Salesforce</a></li><li class="under"><a href="#3-add-the-domain">3. Add the domain</a></li><li class="under"><a href="#4-connect-the-domain-to-the-ofsf-site">4. Connect the domain to the OFSF site</a></li><li class="under"><a href="#5-activate-it">5. Activate it</a></li><li class="under"><a href="#6-use-it-in-ofsf">6. Use it in OFSF</a></li><li class="under"><a href="#later">Later</a></li></ul></nav></aside>
+</div>
+<footer><p>OFSF is not made or supported by Oneflow AB.</p></footer>
+</body>
+</html>

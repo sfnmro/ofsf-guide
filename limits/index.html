@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limits · OFSF guide</title>
+<meta name="description" content="How much, how fast, and what OFSF does not do.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://sfnmro.github.io/ofsf-guide/limits/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" data-up="../" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header>
+<a class="name" href="../">OFSF guide</a>
+<div class="search" hidden><input type="search" id="search" placeholder="Search the guide" aria-label="Search the guide" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd>/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul></div>
+<button type="button" class="open" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+</header>
+<div class="page">
+<nav id="menu" aria-label="Pages"><section><h2>Set it up</h2><ul><li><a href="../install/">Install</a></li><li><a href="../connect/">Connect Oneflow</a></li><li><a href="../people/">People</a></li><li><a href="../templates/">Templates</a></li><li><a href="../fields/">Fields</a></li><li><a href="../products/">Products</a></li><li><a href="../card/">The Contracts card</a></li></ul></section><section><h2>Send contracts</h2><ul><li><a href="../send/">Send a contract</a></li><li><a href="../follow/">Follow a contract</a></li><li><a href="../change/">Correct, replace or withdraw</a></li><li><a href="../lists/">Lists, reports and notifications</a></li></ul></section><section><h2>Automate</h2><ul><li><a href="../flows/">Flows</a></li></ul></section><section><h2>For administrators</h2><ul><li><a href="../advanced/">Advanced settings</a></li><li><a href="../signing-links/">Signing links</a></li><li><a href="../sharing/">Who can read contracts</a></li><li><a href="../playbooks/">Fields that don’t arrive</a></li><li><a href="../sandboxes/">Sandboxes</a></li><li><a href="../leaving/">When somebody leaves</a></li></ul></section><section><h2>When something is wrong</h2><ul><li><a href="../troubleshooting/">Troubleshooting</a></li><li><a href="../limits/" aria-current="page">Limits</a></li></ul></section></nav>
+<main id="main">
+<h1>Limits</h1>
+<h2 id="how-much">How much<a class="here" href="#how-much" aria-label="Link to How much">#</a></h2>
+<div class="table" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">What</th><th scope="col">Limit</th><th scope="col">Whose limit</th></tr></thead><tbody><tr><td>Products in a contract</td><td>150</td><td>Oneflow</td></tr><tr><td>Files sent with a contract</td><td>30, each up to 10 MB, 50 MB in all</td><td>Oneflow, and Salesforce’s memory</td></tr><tr><td>Signed PDF saved in Salesforce</td><td>About 11 MB. A larger one opens from Oneflow</td><td>Salesforce’s memory</td></tr><tr><td>One value in a contract</td><td>1,024 characters</td><td>Oneflow</td></tr><tr><td>Names of people and companies</td><td>100 characters</td><td>Oneflow</td></tr><tr><td>Contracts in one run of a flow</td><td>200</td><td></td></tr><tr><td>Blueprints in Oneflow</td><td>Ten. One is enough for <a href="../playbooks/">many playbooks</a></td><td>Oneflow</td></tr><tr><td>Languages</td><td>English, Italian and Spanish for your colleagues. Contracts in any language of Oneflow</td><td></td></tr></tbody></table></div>
+<h2 id="how-fast">How fast<a class="here" href="#how-fast" aria-label="Link to How fast">#</a></h2>
+<ul>
+<li><strong>Sending a contract:</strong> usually less than ten seconds. A few minutes when Salesforce is busy.</li>
+<li><strong>News from Oneflow:</strong> usually within 15 seconds. OFSF also checks every 15 minutes, in case something got lost.</li>
+<li><strong>When Oneflow does not answer:</strong> contracts stay <em>Sending</em> and go out as soon as it does. You don’t have to repeat anything. After about half an hour the Oneflow administrator gets a notification.</li>
+<li><strong>Oneflow limits how many calls it accepts.</strong> When the limit is reached, contracts wait and go on by themselves.</li>
+</ul>
+<h2 id="what-ofsf-does-not-do">What OFSF does not do<a class="here" href="#what-ofsf-does-not-do" aria-label="Link to What OFSF does not do">#</a></h2>
+<ul>
+<li>Change a contract that is out when the record changes. You <a href="../change/#replace-it-with-a-corrected-one">replace it</a>.</li>
+<li>Fill a second product table, or a table that already has rows.</li>
+<li>Send contracts from a template set to <em>sign later</em> in Oneflow.</li>
+<li>Send emails of its own. Oneflow writes to your customers, and reminds them.</li>
+<li>Sign, write the text of a contract, add people who only read, or tie an amendment to its first contract. You do that in Oneflow.</li>
+<li>Import contracts signed on paper. Register them in Oneflow, then <a href="../follow/#a-contract-that-started-in-oneflow">link them</a> to a record.</li>
+</ul>
+<nav class="around" aria-label="Next pages"><a class="before" href="../troubleshooting/"><span>Before</span> Troubleshooting</a></nav>
+</main>
+<aside><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#how-much">How much</a></li><li><a href="#how-fast">How fast</a></li><li><a href="#what-ofsf-does-not-do">What OFSF does not do</a></li></ul></nav></aside>
+</div>
+<footer><p>OFSF is not made or supported by Oneflow AB.</p></footer>
+</body>
+</html>

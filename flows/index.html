@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flows · OFSF guide</title>
+<meta name="description" content="Create, send and withdraw contracts from Salesforce flows, and react when one is signed.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://sfnmro.github.io/ofsf-guide/flows/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" data-up="../" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header>
+<a class="name" href="../">OFSF guide</a>
+<div class="search" hidden><input type="search" id="search" placeholder="Search the guide" aria-label="Search the guide" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd>/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul></div>
+<button type="button" class="open" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+</header>
+<div class="page">
+<nav id="menu" aria-label="Pages"><section><h2>Set it up</h2><ul><li><a href="../install/">Install</a></li><li><a href="../connect/">Connect Oneflow</a></li><li><a href="../people/">People</a></li><li><a href="../templates/">Templates</a></li><li><a href="../fields/">Fields</a></li><li><a href="../products/">Products</a></li><li><a href="../card/">The Contracts card</a></li></ul></section><section><h2>Send contracts</h2><ul><li><a href="../send/">Send a contract</a></li><li><a href="../follow/">Follow a contract</a></li><li><a href="../change/">Correct, replace or withdraw</a></li><li><a href="../lists/">Lists, reports and notifications</a></li></ul></section><section><h2>Automate</h2><ul><li><a href="../flows/" aria-current="page">Flows</a></li></ul></section><section><h2>For administrators</h2><ul><li><a href="../advanced/">Advanced settings</a></li><li><a href="../signing-links/">Signing links</a></li><li><a href="../sharing/">Who can read contracts</a></li><li><a href="../playbooks/">Fields that don’t arrive</a></li><li><a href="../sandboxes/">Sandboxes</a></li><li><a href="../leaving/">When somebody leaves</a></li></ul></section><section><h2>When something is wrong</h2><ul><li><a href="../troubleshooting/">Troubleshooting</a></li><li><a href="../limits/">Limits</a></li></ul></section></nav>
+<main id="main">
+<h1>Flows</h1>
+<p>OFSF has three actions for Flow Builder, in the category <em>Oneflow Contracts</em>. You build the flows you want with them.</p>
+<h2 id="three-recipes">Three recipes<a class="here" href="#three-recipes" aria-label="Link to Three recipes">#</a></h2>
+<p>Each one is a <em>record-triggered flow</em> that runs after the record is saved, when a record is <strong>updated to meet the condition</strong>.</p>
+<p><strong>Send a contract when a deal reaches a stage</strong></p>
+<ol>
+<li>Object <em>Opportunity</em>, condition <em>Stage</em> equals the stage you choose.</li>
+<li>Action <strong>Create a Contract</strong>. <em>Record Id</em> is the Id of the opportunity, <em>Template</em> is the name of your template.</li>
+<li>A Decision: if <em>Problem</em> is not empty, tell the owner, for example with a task.</li>
+</ol>
+<p><strong>Withdraw contracts when a deal is lost</strong></p>
+<ol>
+<li>Object <em>Opportunity</em>, condition <em>Stage</em> equals <em>Closed Lost</em>.</li>
+<li>Action <strong>Withdraw Contracts</strong>, with the Id of the opportunity. It takes back all its open contracts, also those of its quotes and orders.</li>
+</ol>
+<p><strong>Win the deal when the contract is signed</strong></p>
+<ol>
+<li>Object <em>Oneflow Contract</em>, conditions <em>Status</em> equals <em>Signed</em>, and <em>Opportunity</em> is not empty.</li>
+<li><em>Update Records</em>: on that opportunity, set <em>Stage</em> to <em>Closed Won</em>.</li>
+<li>Add a fault path that tells the owner. Without it, a rule of yours that refuses the deal also stops the change of the contract.</li>
+</ol>
+<h2 id="create-a-contract">Create a Contract<a class="here" href="#create-a-contract" aria-label="Link to Create a Contract">#</a></h2>
+<div class="table" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">You give</th><th scope="col"></th></tr></thead><tbody><tr><td>Record Id</td><td>The record the contract is about</td></tr><tr><td>Template</td><td>The name of the template, or its number in Oneflow, which never changes. A name it had before also works</td></tr><tr><td>Send right away</td><td>Yes, unless you say no. With no, it stays a draft</td></tr><tr><td>Signers</td><td>Who signs for the customer: a collection of contact Ids. Empty: as the template says</td></tr><tr><td>Replace the open one</td><td>No, unless you say yes</td></tr><tr><td>Name, Subject, Message, Workspace</td><td>Only if you want others than those of the template</td></tr></tbody></table></div>
+<div class="table" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">You get</th><th scope="col"></th></tr></thead><tbody><tr><td>Contract Id</td><td>The new contract</td></tr><tr><td>Status</td><td><em>Sending</em>, <em>Draft</em> or <em>Not sent</em></td></tr><tr><td>Problem</td><td>Empty when all is well. Otherwise one sentence</td></tr></tbody></table></div>
+<ul>
+<li><strong>It never sends the same contract twice.</strong> If one from that template is already open on the record, you get the Id of that one, and a Problem that says so. To send a new one, set <em>Replace the open one</em> to yes.</li>
+<li><strong>The contract belongs to the owner of the record</strong>, in Salesforce and in Oneflow, whoever started the flow.</li>
+</ul>
+<h2 id="send-a-contract">Send a Contract<a class="here" href="#send-a-contract" aria-label="Link to Send a Contract">#</a></h2>
+<p>Sends a draft. You give <em>Contract Id</em> and get <em>Problem</em>. Use it to change something first: create a draft, change <strong>Order</strong> on its <em>Signers</em>, then send it.</p>
+<h2 id="withdraw-contracts">Withdraw Contracts<a class="here" href="#withdraw-contracts" aria-label="Link to Withdraw Contracts">#</a></h2>
+<p>You give <em>Contract or Record Id</em>. With a record, it takes back all the open contracts on it. You get <em>Withdrawn</em>, how many, and <em>Problem</em>.</p>
+<h2 id="when-something-is-wrong">When something is wrong<a class="here" href="#when-something-is-wrong" aria-label="Link to When something is wrong">#</a></h2>
+<p>An action never stops your flow, the other records, or the saving of the record. It answers in <strong>Problem</strong>.</p>
+<p>Some problems are known only seconds later, when Oneflow answers. Then <em>Problem</em> is empty, and the contract becomes <strong>Not sent</strong>. The owner gets a notification. To react in a flow, listen to <em>Oneflow Contract</em> with <em>Status</em> equals <em>Not sent</em>, and read <strong>Reason</strong>:</p>
+<div class="table" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Reason</th><th scope="col">What it is about</th></tr></thead><tbody><tr><td>No signer, Nobody signs for us, Missing contact detail, Wrong address, Same address</td><td>The people of the contract</td></tr><tr><td>Empty field, Too long, Name too long, Too many products</td><td>A value</td></tr><tr><td>Sender not in Oneflow, Our signer not in Oneflow, Approver signs, No workspace, Not allowed</td><td>Your colleagues in Oneflow</td></tr><tr><td>Template not available, Template changed, Template deleted, File refused</td><td>The template or a file</td></tr><tr><td>Refused by Oneflow, Refused by Salesforce</td><td>The rest. <strong>Detail</strong> says more</td></tr><tr><td>Values not saved</td><td>On a signed contract: a <a href="../fields/#two-way-fields">two-way field</a></td></tr></tbody></table></div>
+<h2 id="react-to-a-contract">React to a contract<a class="here" href="#react-to-a-contract" aria-label="Link to React to a contract">#</a></h2>
+<p>Build a record-triggered flow on <strong>Oneflow Contract</strong>. Useful fields:</p>
+<div class="table" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">Field</th><th scope="col">What it says</th></tr></thead><tbody><tr><td>Opportunity, Account, Record Id</td><td>What the contract is about. <em>Opportunity</em> is also filled for a quote or an order of one. <em>Record Id</em> works for every object</td></tr><tr><td>Our turn to sign</td><td>The customer has signed, and you have not</td></tr><tr><td>Last day to sign</td><td>While it is waiting</td></tr><tr><td>Ends on, Renews on, Decide by</td><td>When it ends or renews, and the last day to do something about it</td></tr><tr><td>Total, Second total</td><td>What the products come to</td></tr><tr><td>Changed by the customer</td><td>What the customer has changed</td></tr><tr><td>Waits for an answer</td><td>The customer has written, and nobody has answered</td></tr><tr><td>Signed file</td><td>The PDF, some seconds after <em>Signed</em>. Empty if you <a href="../advanced/#save-the-signed-pdf-in-salesforce">keep PDFs in Oneflow</a>, or if it is too large. Don’t make a flow wait for it</td></tr></tbody></table></div>
+<p>Each person is a <strong>Signer</strong>, with <em>Status</em>, <em>Opened</em>, <em>Signed</em> and <a href="../signing-links/"><em>Signing link</em></a>.</p>
+<p>When the contract becomes <em>Signed</em>, the values of two-way fields are already on the record.</p>
+<h2 id="good-to-know">Good to know<a class="here" href="#good-to-know" aria-label="Link to Good to know">#</a></h2>
+<ul>
+<li>Each action works on one record or on 200 at once. Contracts go out at about one a second: count three to four minutes for 200.</li>
+<li>Flow Builder may say that an action that calls an external system needs an asynchronous path. These actions don’t.</li>
+<li><strong>Approval only above an amount:</strong> make two templates in Oneflow, one with an approver, and let a flow choose by the amount.</li>
+<li><strong>Rules and required fields of yours on <em>Oneflow Contract</em>:</strong> changes from Oneflow are saved there by themselves, and nobody is there to fill anything in. Give a required field a default value, and let your rules pass when nothing of theirs has changed.</li>
+</ul>
+<nav class="around" aria-label="Next pages"><a class="before" href="../lists/"><span>Before</span> Lists, reports and notifications</a><a class="next" href="../advanced/"><span>Next</span> Advanced settings</a></nav>
+</main>
+<aside><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#three-recipes">Three recipes</a></li><li><a href="#create-a-contract">Create a Contract</a></li><li><a href="#send-a-contract">Send a Contract</a></li><li><a href="#withdraw-contracts">Withdraw Contracts</a></li><li><a href="#when-something-is-wrong">When something is wrong</a></li><li><a href="#react-to-a-contract">React to a contract</a></li><li><a href="#good-to-know">Good to know</a></li></ul></nav></aside>
+</div>
+<footer><p>OFSF is not made or supported by Oneflow AB.</p></footer>
+</body>
+</html>

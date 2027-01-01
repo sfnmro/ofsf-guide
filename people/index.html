@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People · OFSF guide</title>
+<meta name="description" content="Give colleagues access, and match them with their Oneflow user.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://sfnmro.github.io/ofsf-guide/people/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" data-up="../" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header>
+<a class="name" href="../">OFSF guide</a>
+<div class="search" hidden><input type="search" id="search" placeholder="Search the guide" aria-label="Search the guide" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list" autocomplete="off" spellcheck="false"><kbd>/</kbd><ul id="found" role="listbox" aria-label="Results" hidden></ul></div>
+<button type="button" class="open" aria-expanded="false" aria-controls="menu" hidden>Menu</button>
+</header>
+<div class="page">
+<nav id="menu" aria-label="Pages"><section><h2>Set it up</h2><ul><li><a href="../install/">Install</a></li><li><a href="../connect/">Connect Oneflow</a></li><li><a href="../people/" aria-current="page">People</a></li><li><a href="../templates/">Templates</a></li><li><a href="../fields/">Fields</a></li><li><a href="../products/">Products</a></li><li><a href="../card/">The Contracts card</a></li></ul></section><section><h2>Send contracts</h2><ul><li><a href="../send/">Send a contract</a></li><li><a href="../follow/">Follow a contract</a></li><li><a href="../change/">Correct, replace or withdraw</a></li><li><a href="../lists/">Lists, reports and notifications</a></li></ul></section><section><h2>Automate</h2><ul><li><a href="../flows/">Flows</a></li></ul></section><section><h2>For administrators</h2><ul><li><a href="../advanced/">Advanced settings</a></li><li><a href="../signing-links/">Signing links</a></li><li><a href="../sharing/">Who can read contracts</a></li><li><a href="../playbooks/">Fields that don’t arrive</a></li><li><a href="../sandboxes/">Sandboxes</a></li><li><a href="../leaving/">When somebody leaves</a></li></ul></section><section><h2>When something is wrong</h2><ul><li><a href="../troubleshooting/">Troubleshooting</a></li><li><a href="../limits/">Limits</a></li></ul></section></nav>
+<main id="main">
+<h1>People</h1>
+<p>Whoever sends contracts needs access in Salesforce and a user in Oneflow. <strong>Oneflow Setup → People</strong> shows both.</p>
+<h2 id="add-a-person">Add a person<a class="here" href="#add-a-person" aria-label="Link to Add a person">#</a></h2>
+<ol>
+<li>In <strong>Oneflow Setup → People</strong>, press <strong>Add person</strong>.</li>
+<li>Choose the user.</li>
+<li>Look at <strong>Email in Oneflow</strong>. It is filled with their Salesforce email. If they sign in to Oneflow with another address, write that one.</li>
+<li>Press <strong>Add person</strong>. OFSF looks for the address in Oneflow. If nobody has it there, or they have not accepted Oneflow’s invitation yet, the window tells you. You can correct the address, or press <strong>Save anyway</strong>.</li>
+</ol>
+<p>They now have the permission set <em>OFSF User</em>. They see the Contracts card wherever it is <a href="../card/">on the page</a>.</p>
+<h2 id="what-the-column-oneflow-says">What the column Oneflow says<a class="here" href="#what-the-column-oneflow-says" aria-label="Link to What the column Oneflow says">#</a></h2>
+<div class="table" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th scope="col">It says</th><th scope="col">What they can do</th></tr></thead><tbody><tr><td>In Oneflow</td><td>Send contracts</td></tr><tr><td>Invited, not active yet</td><td>See contracts and copy signing links, until they accept Oneflow’s invitation. Then they can send</td></tr><tr><td>Not in Oneflow</td><td>See contracts and copy signing links. For many colleagues that is enough</td></tr></tbody></table></div>
+<p>Somebody who is <em>Not in Oneflow</em> and should send contracts has three ways:</p>
+<ul>
+<li>They have a Oneflow user with another address: choose <strong>Edit email</strong> in the menu of their row.</li>
+<li>They have no Oneflow user: invite them in Oneflow.</li>
+<li>Their contracts go out in the name of a colleague: see <a href="../advanced/#if-the-owner-isnt-in-oneflow">If the owner isn’t in Oneflow</a>.</li>
+</ul>
+<p>In Oneflow they also need a role that lets them create contracts in at least one workspace of the template. If they have none, the contract says so.</p>
+<h2 id="add-many-people-at-once">Add many people at once<a class="here" href="#add-many-people-at-once" aria-label="Link to Add many people at once">#</a></h2>
+<p>In Salesforce Setup, open <strong>Permission Sets → OFSF User → Manage Assignments</strong> and add them there. They appear in the table. Correct the Oneflow email of those who have another one.</p>
+<h2 id="remove-a-person">Remove a person<a class="here" href="#remove-a-person" aria-label="Link to Remove a person">#</a></h2>
+<p>In the menu of their row, choose <strong>Remove</strong>. They lose access to OFSF. Their contracts stay, and so do their users in Salesforce and in Oneflow. If they are leaving the company, read <a href="../leaving/">When somebody leaves</a> first.</p>
+<h2 id="another-administrator">Another administrator<a class="here" href="#another-administrator" aria-label="Link to Another administrator">#</a></h2>
+<p>Whoever connects Oneflow gets the permission set <em>OFSF Admin</em>. To give it to a colleague, use <strong>Permission Sets → OFSF Admin → Manage Assignments</strong>.</p>
+<p>An OFSF Admin opens the tab Templates, and can see and change every contract. To open Oneflow Setup they also need the Salesforce permission <em>Customize Application</em>.</p>
+<h2 id="whose-name-is-on-a-contract">Whose name is on a contract<a class="here" href="#whose-name-is-on-a-contract" aria-label="Link to Whose name is on a contract">#</a></h2>
+<ul>
+<li><strong>Sent from the card:</strong> the person who pressed <strong>Send</strong>.</li>
+<li><strong>Sent by a flow:</strong> the owner of the record.</li>
+</ul>
+<p>In Salesforce, an open contract always belongs to the current owner of its record. When a deal changes hands, its open contracts follow.</p>
+<nav class="around" aria-label="Next pages"><a class="before" href="../connect/"><span>Before</span> Connect Oneflow</a><a class="next" href="../templates/"><span>Next</span> Templates</a></nav>
+</main>
+<aside><nav aria-label="On this page"><h2>On this page</h2><ul><li><a href="#add-a-person">Add a person</a></li><li><a href="#what-the-column-oneflow-says">What the column Oneflow says</a></li><li><a href="#add-many-people-at-once">Add many people at once</a></li><li><a href="#remove-a-person">Remove a person</a></li><li><a href="#another-administrator">Another administrator</a></li><li><a href="#whose-name-is-on-a-contract">Whose name is on a contract</a></li></ul></nav></aside>
+</div>
+<footer><p>OFSF is not made or supported by Oneflow AB.</p></footer>
+</body>
+</html>
